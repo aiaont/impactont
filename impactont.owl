@@ -36,7 +36,7 @@
 		<rdfs:label xml:lang="en">comprises</rdfs:label>
 		<owl:inverseOf rdf:resource="#isPartOf"/>
 		<skos:definition>Relates a whole to its parts.</skos:definition>
-		<rdfs:comment xml:lang="en">A generic part-whole relation: any individual may comprise any other individual. It is typically used to nest instances of a class inside another instance of the same class or of a parent class, e.g. an Impact that comprises other Impacts, a Thing that comprises other Things, an Event that comprises other Events, a State that comprises other States, or a Process that comprises Events. The property is transitive. It supersedes the deprecated properties 'comprisesEvents' and 'comprisesState', which are now sub-properties of 'comprises'.</rdfs:comment>
+		<rdfs:comment xml:lang="en">A generic part-whole relation: any individual may comprise any other individual. It is typically used to nest instances of a class inside another instance of the same class or of a parent class, e.g. an Impact that comprises other Impacts, a Thing that comprises other Things, an Event that comprises other Events, a State that comprises other States, or a Process that comprises Events. The property is transitive. It supersedes the deprecated properties 'comprisesEvent', 'comprisesEvents' and 'comprisesState', which are now sub-properties of 'comprises'.</rdfs:comment>
 	</owl:ObjectProperty>
 
 	<owl:ObjectProperty rdf:about="http://w3id.org/impactont#isPartOf">
@@ -171,6 +171,7 @@
 		<rdfs:domain rdf:resource="#State"/>
 		<rdfs:range rdf:resource="#State"/>
 		<rdfs:comment xml:lang="en">Deprecated: use 'comprises' instead. Retained as a sub-property of 'comprises' for backward compatibility. Note that this property was (erroneously) declared in the aiao namespace.</rdfs:comment>
+		<terms:isReplacedBy rdf:resource="http://w3id.org/impactont#comprises"/>
 	</owl:ObjectProperty>   	
 	
 	
@@ -205,6 +206,8 @@
 	
     <owl:ObjectProperty rdf:about="http://w3id.org/impactont#comprisesEvent">
 		<rdfs:label xml:lang="en">comprisesEvent</rdfs:label>
+		<owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+		<rdfs:subPropertyOf rdf:resource="#comprises"/>
 		<rdfs:domain>
 			<owl:Class>
 				<owl:unionOf rdf:parseType="Collection">
@@ -214,6 +217,8 @@
 			</owl:Class>
 		</rdfs:domain>
         <rdfs:range rdf:resource="#Event"/>	
+		<rdfs:comment xml:lang="en">Deprecated: use 'comprises' instead. Retained as a sub-property of 'comprises' for backward compatibility.</rdfs:comment>
+        <terms:isReplacedBy rdf:resource="http://w3id.org/impactont#comprises"/>
     </owl:ObjectProperty>
 
     <owl:ObjectProperty rdf:about="http://w3id.org/impactont#comprisesEvents">
