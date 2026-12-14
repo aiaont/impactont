@@ -124,6 +124,8 @@ def collect_ontology_info(g: Graph) -> Dict[str, Any]:
         descs = [o for o in g.objects(ont, DCTERMS.description) if isinstance(o, Literal)]
         desc, _ = literal_by_lang(descs)
         info["description"] = str(desc) if desc else None
+        versions = [o for o in g.objects(ont, OWL.versionInfo) if isinstance(o, Literal)]
+        info["version"] = str(versions[0]) if versions else None
     return info
 
 

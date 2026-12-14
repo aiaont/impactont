@@ -18,7 +18,8 @@
 
 <http://w3id.org/impactont> a owl:Ontology ;
     dcterms:description "An ontology for describing how events impact things."@en ;
-    dcterms:title "Impact Ontology"@en .
+    dcterms:title "Impact Ontology"@en ;
+    owl:versionInfo "4.0.0"^^xsd:string .
 
 :Impact a owl:Class ;
     rdfs:label "Impact" ;
@@ -147,7 +148,7 @@
     rdfs:label "comprises"@en ;
     rdfs:comment "A generic part-whole relation: any individual may comprise any other individual. It is typically used to nest instances of a class inside another instance of the same class or of a parent class, e.g. an Impact that comprises other Impacts, a Thing that comprises other Things, an Event that comprises other Events, a State that comprises other States, or a Process that comprises Events. The property is transitive. It supersedes the deprecated properties 'comprisesEvents' and 'comprisesState', which are now sub-properties of 'comprises'."@en ;
     owl:inverseOf :isPartOf ;
-    skos:definition "Relates a whole to one of its parts." .
+    skos:definition "Relates a whole to its parts." .
 
 :hasProvenance a owl:ObjectProperty ;
     rdfs:label "hasProvenance"@en ;
@@ -203,11 +204,11 @@
     rdfs:label "Event"@en ;
     rdfs:comment "An Event may comprise other Events (see 'comprises'). The change that constitutes an Event is described either by a pair of States ('hasStateA' and 'hasStateB'), or by a StateDelta ('hasStateDelta')." ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom :TemporalLocation ;
-            owl:onProperty :hasTemporalLocation ],
-        [ a owl:Restriction ;
             owl:onProperty :hasProvenance ;
-            owl:someValuesFrom :Event ] ;
+            owl:someValuesFrom :Event ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :TemporalLocation ;
+            owl:onProperty :hasTemporalLocation ] ;
     owl:equivalentClass dcmitype:Event,
         prov:InstantaneousEvent ;
     skos:definition "A change in the state of an impactont:Thing." .

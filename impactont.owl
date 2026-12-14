@@ -14,6 +14,7 @@
     <owl:Ontology rdf:about="http://w3id.org/impactont">
         <terms:title xml:lang="en">Impact Ontology</terms:title>
 		<terms:description xml:lang="en">An ontology for describing how events impact things.</terms:description>
+		<owl:versionInfo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4.0.0</owl:versionInfo>
     </owl:Ontology>
 
 	<owl:Class rdf:about="http://w3id.org/impactont#Thing">
@@ -34,7 +35,7 @@
 		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
 		<rdfs:label xml:lang="en">comprises</rdfs:label>
 		<owl:inverseOf rdf:resource="#isPartOf"/>
-		<skos:definition>Relates a whole to one of its parts.</skos:definition>
+		<skos:definition>Relates a whole to its parts.</skos:definition>
 		<rdfs:comment xml:lang="en">A generic part-whole relation: any individual may comprise any other individual. It is typically used to nest instances of a class inside another instance of the same class or of a parent class, e.g. an Impact that comprises other Impacts, a Thing that comprises other Things, an Event that comprises other Events, a State that comprises other States, or a Process that comprises Events. The property is transitive. It supersedes the deprecated properties 'comprisesEvents' and 'comprisesState', which are now sub-properties of 'comprises'.</rdfs:comment>
 	</owl:ObjectProperty>
 
