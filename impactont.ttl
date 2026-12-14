@@ -29,12 +29,15 @@
         :Event ;
     skos:definition "An event with an identifiable provenance." .
 
-:Process a owl:Class ;
-    rdfs:label "Process" ;
-    skos:definition "A series of interrelated or interacting events." .
+:comprisesEvent a owl:ObjectProperty ;
+    rdfs:label "comprisesEvent"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Process :Event ) ] ;
+    rdfs:range :Event .
 
 :comprisesEvents a owl:ObjectProperty ;
     rdfs:label "comprisesEvents"@en ;
+    dcterms:isReplacedBy :comprises ;
     rdfs:comment "Deprecated: use 'comprises' instead. Retained as a sub-property of 'comprises' for backward compatibility."@en ;
     rdfs:domain :Event ;
     rdfs:range :Event ;
@@ -52,6 +55,11 @@
     rdfs:comment "Assigns a change in value to an indicator in the context of a state delta. Used on a StateDelta where 'hasIndicatorValue' would be used on a State. Not a sub-property of 'hasIndicatorValue'." ;
     rdfs:domain :StateDelta ;
     rdfs:range :IndicatorValueDelta .
+
+:hasSpatialLocation a owl:ObjectProperty ;
+    rdfs:label "hasSpatialLocation"@en ;
+    rdfs:domain :Thing ;
+    rdfs:range :SpatialLocation .
 
 :hasState a owl:ObjectProperty ;
     rdfs:label "hasState"@en ;
@@ -102,10 +110,14 @@
     owl:disjointWith :IndicatorValue ;
     skos:definition "The difference between the values assigned to the same indicator in two states (State B minus State A), in the context of a StateDelta." .
 
-:Thing a owl:Class ;
-    rdfs:label "Thing"@en ;
-    rdfs:comment "Thing extends owl:Thing with the property of 'hasState'." ;
-    rdfs:subClassOf owl:Thing .
+:Process a owl:Class ;
+    rdfs:label "Process" ;
+    skos:definition "A series of interrelated or interacting events." .
+
+:SpatialLocation a owl:Class ;
+    rdfs:label "SpatialLocation"@en ;
+    rdfs:comment "This should be described using a spatial ontology, such as the GeoSPARQL Ontology (https://www.ogc.org/standards/geosparql/)."@en ;
+    skos:definition "The point or region in space at or within which a thing occurs." .
 
 :hasModality a owl:ObjectProperty ;
     rdfs:label "hasModality"@en ;
@@ -143,12 +155,10 @@
     skos:prefLabel "real"@en ;
     skos:topConceptOf :ModalityScheme .
 
-:comprises a owl:ObjectProperty,
-        owl:TransitiveProperty ;
-    rdfs:label "comprises"@en ;
-    rdfs:comment "A generic part-whole relation: any individual may comprise any other individual. It is typically used to nest instances of a class inside another instance of the same class or of a parent class, e.g. an Impact that comprises other Impacts, a Thing that comprises other Things, an Event that comprises other Events, a State that comprises other States, or a Process that comprises Events. The property is transitive. It supersedes the deprecated properties 'comprisesEvents' and 'comprisesState', which are now sub-properties of 'comprises'."@en ;
-    owl:inverseOf :isPartOf ;
-    skos:definition "Relates a whole to its parts." .
+:Thing a owl:Class ;
+    rdfs:label "Thing"@en ;
+    rdfs:comment "Thing extends owl:Thing with the property of 'hasState'." ;
+    rdfs:subClassOf owl:Thing .
 
 :hasProvenance a owl:ObjectProperty ;
     rdfs:label "hasProvenance"@en ;
@@ -157,6 +167,7 @@
 
 :hasTemporalLocation a owl:ObjectProperty ;
     rdfs:label "hasTemporalLocation"@en ;
+    rdfs:domain :Thing ;
     rdfs:range :TemporalLocation .
 
 :Modality a owl:Class ;
@@ -177,11 +188,11 @@
     rdfs:label "StateDelta"@en ;
     rdfs:comment "A StateDelta describes the change that constitutes an Event directly, as an alternative to describing it as a pair of States via 'hasStateA' and 'hasStateB'. The sign convention is always State B minus State A, so that, for example, a reduction in emissions is a negative delta. A StateDelta has a modality like a State does: a targeted or projected change is a counterfactual delta, while a monitored, measured change is a real delta. Its temporal location is the period over which the change occurs or is expected to occur (typically a time:ProperInterval). An Event should have at most one StateDelta per Indicator."@en ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom :Modality ;
-            owl:onProperty :hasModality ],
-        [ a owl:Restriction ;
             owl:allValuesFrom :TemporalLocation ;
-            owl:onProperty :hasTemporalLocation ] ;
+            owl:onProperty :hasTemporalLocation ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :Modality ;
+            owl:onProperty :hasModality ] ;
     owl:disjointWith :State ;
     skos:definition "The difference between two States of a thing, expressed in terms of one or more indicator-value-delta pairs, without necessarily quantifying either State." .
 
@@ -189,6 +200,13 @@
     rdfs:label "TemporalLocation"@en ;
     rdfs:comment "A point in time is a single time:Instant, while a period in time is defined by two distinct time:Instants (typically using the time:ProperInterval class)."@en ;
     skos:definition "The point or period in time at or during which a thing occurs, expressed in terms of the OWL-Time ontology." .
+
+:comprises a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "comprises"@en ;
+    rdfs:comment "A generic part-whole relation: any individual may comprise any other individual. It is typically used to nest instances of a class inside another instance of the same class or of a parent class, e.g. an Impact that comprises other Impacts, a Thing that comprises other Things, an Event that comprises other Events, a State that comprises other States, or a Process that comprises Events. The property is transitive. It supersedes the deprecated properties 'comprisesEvents' and 'comprisesState', which are now sub-properties of 'comprises'."@en ;
+    owl:inverseOf :isPartOf ;
+    skos:definition "Relates a whole to its parts." .
 
 :State a owl:Class ;
     rdfs:label "State"@en ;
@@ -204,11 +222,11 @@
     rdfs:label "Event"@en ;
     rdfs:comment "An Event may comprise other Events (see 'comprises'). The change that constitutes an Event is described either by a pair of States ('hasStateA' and 'hasStateB'), or by a StateDelta ('hasStateDelta')." ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :hasProvenance ;
-            owl:someValuesFrom :Event ],
-        [ a owl:Restriction ;
             owl:allValuesFrom :TemporalLocation ;
-            owl:onProperty :hasTemporalLocation ] ;
+            owl:onProperty :hasTemporalLocation ],
+        [ a owl:Restriction ;
+            owl:onProperty :hasProvenance ;
+            owl:someValuesFrom :Event ] ;
     owl:equivalentClass dcmitype:Event,
         prov:InstantaneousEvent ;
     skos:definition "A change in the state of an impactont:Thing." .
