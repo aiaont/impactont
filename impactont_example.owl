@@ -8,6 +8,8 @@
      xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
      xmlns:dcterms="http://purl.org/dc/terms/"
      xmlns:time="http://www.w3.org/2006/time#"
+     xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+     xmlns:ind="http://independentimpact.org/indicator-owl/"
      xmlns:impact="http://w3id.org/impactont#">
 
     <!-- Import the main ontology -->
@@ -197,9 +199,18 @@
          Indicator and sources.
          =================================================================== -->
 
+    <!-- The indicator's definition, unit and rationale are expressed with the
+         Indicator Ontology (ind:), which extends impactont:Indicator. -->
     <owl:NamedIndividual rdf:about="#EDIStateIndicator">
         <rdf:type rdf:resource="http://w3id.org/impactont#Indicator"/>
-        <dcterms:description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Indicator for the state of Riverside Town's electricity distribution infrastructure, expressed as the percentage of connections that are 'live'. Unit of measure: percentage.</dcterms:description>
+        <rdf:type rdf:resource="http://independentimpact.org/indicator-owl/IndicatorDefinition"/>
+        <skos:definition xml:lang="en">Indicator for the state of Riverside Town's electricity distribution infrastructure, expressed as the percentage of connections that are 'live'.</skos:definition>
+        <ind:hasUnit rdf:resource="http://qudt.org/vocab/unit/PERCENT"/>
+        <ind:hasRationale>
+            <ind:IndicatorRationale>
+                <dcterms:description xml:lang="en">The share of live connections is the most direct measure of the service the infrastructure delivers to the town's households and businesses, and it is readily monitored from the utility's outage log.</dcterms:description>
+            </ind:IndicatorRationale>
+        </ind:hasRationale>
     </owl:NamedIndividual>
 
     <owl:NamedIndividual rdf:about="#OutageLogMarch2025">
