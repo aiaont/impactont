@@ -29,6 +29,22 @@
 		<rdfs:range rdf:resource="#State"/>
 	</owl:ObjectProperty>
 
+    <!-- #comprises -->
+	<owl:ObjectProperty rdf:about="http://w3id.org/impactont#comprises">
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+		<rdfs:label xml:lang="en">comprises</rdfs:label>
+		<owl:inverseOf rdf:resource="#isPartOf"/>
+		<skos:definition>Relates a whole to one of its parts.</skos:definition>
+		<rdfs:comment xml:lang="en">A generic part-whole relation: any individual may comprise any other individual. It is typically used to nest instances of a class inside another instance of the same class or of a parent class, e.g. an Impact that comprises other Impacts, a Thing that comprises other Things, an Event that comprises other Events, a State that comprises other States, or a Process that comprises Events. The property is transitive. It supersedes the deprecated properties 'comprisesEvents' and 'comprisesState', which are now sub-properties of 'comprises'.</rdfs:comment>
+	</owl:ObjectProperty>
+
+	<owl:ObjectProperty rdf:about="http://w3id.org/impactont#isPartOf">
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+		<rdfs:label xml:lang="en">isPartOf</rdfs:label>
+		<owl:inverseOf rdf:resource="#comprises"/>
+		<skos:definition>Relates a part to the whole that comprises it. The inverse of 'comprises'.</skos:definition>
+	</owl:ObjectProperty>
+
     <!-- #State -->
     <owl:Class rdf:about="http://w3id.org/impactont#State">
 		<rdfs:label xml:lang="en">State</rdfs:label>
@@ -60,34 +76,86 @@
     </owl:Class>
 
     <!-- #hasModality -->
-    <owl:DatatypeProperty rdf:about="http://w3id.org/impactont#hasModality">
+    <owl:ObjectProperty rdf:about="http://w3id.org/impactont#hasModality">
 		<rdfs:label xml:lang="en">hasModality</rdfs:label>
-        <rdfs:domain rdf:resource="#State"/>
-		<rdfs:comment xml:lang="en">This property can only assume one of two values, namely 'counterfactual' and 'real' (as literals of type string).</rdfs:comment>
-		<!--
-		<rdfs:range>
-			<rdfs:Datatype>
+		<rdfs:domain>
+			<owl:Class>
+				<owl:unionOf rdf:parseType="Collection">
+					<owl:Class rdf:about="http://w3id.org/impactont#State"/>
+					<owl:Class rdf:about="http://w3id.org/impactont#StateDelta"/>
+				</owl:unionOf>
+			</owl:Class>
+		</rdfs:domain>
+		<rdfs:range rdf:resource="#Modality"/>
+		<rdfs:comment xml:lang="en">Assigns a modality to a State or a StateDelta. The value must be one of the concepts of the Modality concept scheme, i.e. 'Real' or 'Counterfactual'. Note: prior to this version, 'hasModality' was a datatype property taking the string literals 'real' and 'counterfactual'; data using those literals must be migrated to the concept IRIs.</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <!-- #Modality -->
+    <owl:Class rdf:about="http://w3id.org/impactont#Modality">
+		<rdfs:label xml:lang="en">Modality</rdfs:label>
+		<skos:definition>The epistemic status of a State or StateDelta: whether it describes what actually is or was the case (real), or what would be, would have been, or is expected to be the case (counterfactual).</skos:definition>
+		<rdfs:comment xml:lang="en">A closed enumeration of the two concepts in the Modality concept scheme. Each concept is both a skos:Concept and an instance of this class.</rdfs:comment>
+		<owl:equivalentClass>
+			<owl:Class>
 				<owl:oneOf rdf:parseType="Collection">
-					<rdf:Literal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">counterfactual</rdf:Literal>
-					<rdf:Literal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">real</rdf:Literal>
+					<rdf:Description rdf:about="http://w3id.org/impactont#Real"/>
+					<rdf:Description rdf:about="http://w3id.org/impactont#Counterfactual"/>
 				</owl:oneOf>
-			</rdfs:Datatype>
-		</rdfs:range>		
-		-->
-    </owl:DatatypeProperty>
+			</owl:Class>
+		</owl:equivalentClass>
+    </owl:Class>
+
+    <skos:ConceptScheme rdf:about="http://w3id.org/impactont#ModalityScheme">
+		<rdfs:label xml:lang="en">ModalityScheme</rdfs:label>
+		<skos:prefLabel xml:lang="en">Modality concept scheme</skos:prefLabel>
+		<skos:definition>The concept scheme that enumerates the modalities a State or StateDelta can have.</skos:definition>
+		<skos:hasTopConcept rdf:resource="#Real"/>
+		<skos:hasTopConcept rdf:resource="#Counterfactual"/>
+    </skos:ConceptScheme>
+
+    <owl:NamedIndividual rdf:about="http://w3id.org/impactont#Real">
+		<rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+		<rdf:type rdf:resource="http://w3id.org/impactont#Modality"/>
+		<rdfs:label xml:lang="en">Real</rdfs:label>
+		<skos:prefLabel xml:lang="en">real</skos:prefLabel>
+		<skos:inScheme rdf:resource="#ModalityScheme"/>
+		<skos:topConceptOf rdf:resource="#ModalityScheme"/>
+		<skos:definition>State or StateDelta of this modality describes what actually is or was the case, e.g. a monitored state or a measured change.</skos:definition>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://w3id.org/impactont#Counterfactual">
+		<rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+		<rdf:type rdf:resource="http://w3id.org/impactont#Modality"/>
+		<rdfs:label xml:lang="en">Counterfactual</rdfs:label>
+		<skos:prefLabel xml:lang="en">counterfactual</skos:prefLabel>
+		<skos:inScheme rdf:resource="#ModalityScheme"/>
+		<skos:topConceptOf rdf:resource="#ModalityScheme"/>
+		<skos:definition>A State or StateDelta of this modality describes what would be, would have been, or is expected to be the case rather than what actually is or was, e.g. a baseline scenario or a targeted (projected) change.</skos:definition>
+    </owl:NamedIndividual>
 
   	<owl:ObjectProperty rdf:about="http://w3id.org/impactont#isDefinedByIndicator">
 		<rdfs:label xml:lang="en">isDefinedByIndicator</rdfs:label>
 		<owl:inverseOf rdf:resource="#definesState"/>
-		<rdfs:domain rdf:resource="#State"/>
+		<rdfs:domain>
+			<owl:Class>
+				<owl:unionOf rdf:parseType="Collection">
+					<owl:Class rdf:about="http://w3id.org/impactont#State"/>
+					<owl:Class rdf:about="http://w3id.org/impactont#StateDelta"/>
+				</owl:unionOf>
+			</owl:Class>
+		</rdfs:domain>
 		<rdfs:range rdf:resource="#Indicator"/>
+		<rdfs:comment xml:lang="en">Identifies the Indicator in terms of which a State or a StateDelta is expressed.</rdfs:comment>
 	</owl:ObjectProperty>
     
 	
 	<owl:ObjectProperty rdf:about="http://w3id.org/aiao#comprisesState">
 		<rdfs:label xml:lang="en">comprisesState</rdfs:label>
+		<owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+		<rdfs:subPropertyOf rdf:resource="http://w3id.org/impactont#comprises"/>
 		<rdfs:domain rdf:resource="#State"/>
 		<rdfs:range rdf:resource="#State"/>
+		<rdfs:comment xml:lang="en">Deprecated: use 'comprises' instead. Retained as a sub-property of 'comprises' for backward compatibility. Note that this property was (erroneously) declared in the aiao namespace.</rdfs:comment>
 	</owl:ObjectProperty>   	
 	
 	
@@ -117,13 +185,16 @@
 				<owl:someValuesFrom rdf:resource="http://w3id.org/impactont#Event"/>
 			</owl:Restriction>
 		</rdfs:subClassOf>			
-		<rdfs:comment>An Event may comprise other Events.</rdfs:comment>	
+		<rdfs:comment>An Event may comprise other Events (see 'comprises'). The change that constitutes an Event is described either by a pair of States ('hasStateA' and 'hasStateB'), or by a StateDelta ('hasStateDelta').</rdfs:comment>	
     </owl:Class>
 
     <owl:ObjectProperty rdf:about="http://w3id.org/impactont#comprisesEvents">
 		<rdfs:label xml:lang="en">comprisesEvents</rdfs:label>
+		<owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+		<rdfs:subPropertyOf rdf:resource="#comprises"/>
         <rdfs:domain rdf:resource="#Event"/>
         <rdfs:range rdf:resource="#Event"/>
+		<rdfs:comment xml:lang="en">Deprecated: use 'comprises' instead. Retained as a sub-property of 'comprises' for backward compatibility.</rdfs:comment>
     </owl:ObjectProperty>
     
 	<!-- #Impact -->
@@ -143,12 +214,41 @@
 		<rdfs:label xml:lang="en">hasStateA</rdfs:label>
 		<rdfs:domain rdf:resource="#Event"/>
         <rdfs:range rdf:resource="#State"/>
+		<rdfs:comment xml:lang="en">The reference State of the change that constitutes the Event: typically the 'before' state, or the baseline (counterfactual) state. The change is always understood as State B minus State A.</rdfs:comment>
     </owl:ObjectProperty>	
 	
 	<owl:ObjectProperty rdf:about="http://w3id.org/impactont#hasStateB">
 		<rdfs:label xml:lang="en">hasStateB</rdfs:label>
 		<rdfs:domain rdf:resource="#Event"/>
         <rdfs:range rdf:resource="#State"/>
+		<rdfs:comment xml:lang="en">The resulting State of the change that constitutes the Event: typically the 'after' state, or the project (real) state. The change is always understood as State B minus State A.</rdfs:comment>
+    </owl:ObjectProperty>	
+
+    <!-- #StateDelta -->
+    <owl:Class rdf:about="http://w3id.org/impactont#StateDelta">
+		<rdfs:label xml:lang="en">StateDelta</rdfs:label>
+		<skos:definition>The difference between two States of a thing, expressed in terms of one or more indicator-value-delta pairs, without necessarily quantifying either State.</skos:definition>
+		<rdfs:comment xml:lang="en">A StateDelta describes the change that constitutes an Event directly, as an alternative to describing it as a pair of States via 'hasStateA' and 'hasStateB'. The sign convention is always State B minus State A, so that, for example, a reduction in emissions is a negative delta. A StateDelta has a modality like a State does: a targeted or projected change is a counterfactual delta, while a monitored, measured change is a real delta. Its temporal location is the period over which the change occurs or is expected to occur (typically a time:ProperInterval). An Event should have at most one StateDelta per Indicator.</rdfs:comment>
+		<owl:disjointWith rdf:resource="#State"/>
+		<rdfs:subClassOf>
+			<owl:Restriction>
+				<owl:onProperty rdf:resource="http://w3id.org/impactont#hasTemporalLocation"/>
+				<owl:allValuesFrom rdf:resource="http://w3id.org/impactont#TemporalLocation"/>
+			</owl:Restriction>
+		</rdfs:subClassOf>
+		<rdfs:subClassOf>
+			<owl:Restriction>
+				<owl:onProperty rdf:resource="http://w3id.org/impactont#hasModality"/>
+				<owl:allValuesFrom rdf:resource="http://w3id.org/impactont#Modality"/>
+			</owl:Restriction>
+		</rdfs:subClassOf>
+    </owl:Class>
+
+	<owl:ObjectProperty rdf:about="http://w3id.org/impactont#hasStateDelta">
+		<rdfs:label xml:lang="en">hasStateDelta</rdfs:label>
+		<rdfs:domain rdf:resource="#Event"/>
+        <rdfs:range rdf:resource="#StateDelta"/>
+		<rdfs:comment xml:lang="en">Describes the change that constitutes the Event as a StateDelta, i.e. without having to quantify a before and an after State, or a counterfactual and a real State. An Event should have at most one StateDelta per Indicator.</rdfs:comment>
     </owl:ObjectProperty>	
 	
     <!-- #hasProvenance -->
@@ -176,6 +276,20 @@
 		<rdfs:domain rdf:resource="#State"/>
 		<rdfs:range rdf:resource="#IndicatorValue"/>
 		<rdfs:comment>Assigns a time-dependent value to an indicator in the context of a state.</rdfs:comment>
+    </owl:ObjectProperty>	
+
+    <owl:Class rdf:about="http://w3id.org/impactont#IndicatorValueDelta">
+        <rdfs:label>IndicatorValueDelta</rdfs:label>
+        <skos:definition>The difference between the values assigned to the same indicator in two states (State B minus State A), in the context of a StateDelta.</skos:definition>
+		<rdfs:comment>Must have an rdf:value, expressed in the unit of measure of the indicator. Can optionally have a dcterms:source. Distinct from IndicatorValue: an IndicatorValueDelta is a change in an indicator's value, not a value of the indicator.</rdfs:comment>
+		<owl:disjointWith rdf:resource="#IndicatorValue"/>
+    </owl:Class>	
+
+    <owl:ObjectProperty rdf:about="http://w3id.org/impactont#hasIndicatorValueDelta">
+		<rdfs:label xml:lang="en">hasIndicatorValueDelta</rdfs:label>
+		<rdfs:domain rdf:resource="#StateDelta"/>
+		<rdfs:range rdf:resource="#IndicatorValueDelta"/>
+		<rdfs:comment>Assigns a change in value to an indicator in the context of a state delta. Used on a StateDelta where 'hasIndicatorValue' would be used on a State. Not a sub-property of 'hasIndicatorValue'.</rdfs:comment>
     </owl:ObjectProperty>	
 
     <!-- #Process -->

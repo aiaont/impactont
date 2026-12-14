@@ -1,65 +1,209 @@
 <?xml version="1.0"?>
-<rdf:RDF xmlns="https://w3id.org/impactont#"
-     xml:base="https://w3id.org/impactont/example"
+<rdf:RDF xmlns="http://w3id.org/impactont/example#"
+     xml:base="http://w3id.org/impactont/example"
      xmlns:owl="http://www.w3.org/2002/07/owl#"
      xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
      xmlns:xml="http://www.w3.org/XML/1998/namespace"
      xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
-     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:dcterms="http://purl.org/dc/terms/"
+     xmlns:time="http://www.w3.org/2006/time#"
+     xmlns:impact="http://w3id.org/impactont#">
 
     <!-- Import the main ontology -->
-    <owl:Ontology rdf:about="https://w3id.org/impactont/example">
-        <owl:imports rdf:resource="https://w3id.org/impactont"/>
+    <owl:Ontology rdf:about="http://w3id.org/impactont/example">
+        <owl:imports rdf:resource="http://w3id.org/impactont"/>
     </owl:Ontology>
 
+    <!-- ===================================================================
+         Things. The town's electricity distribution infrastructure (EDI)
+         comprises its two substations (impactont:comprises on Things).
+         =================================================================== -->
+
     <owl:NamedIndividual rdf:about="#ElectricityDistributionInfrastructureOfRiversideTown">
-        <rdf:type rdf:resource="https://w3id.org/impactont#Thing"/>
+        <rdf:type rdf:resource="http://w3id.org/impactont#Thing"/>
+        <impact:comprises rdf:resource="#RiversideNorthSubstation"/>
+        <impact:comprises rdf:resource="#RiversideSouthSubstation"/>
+        <impact:hasState rdf:resource="#StateBeforeFlood"/>
+        <impact:hasState rdf:resource="#StateAfterFlood"/>
     </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="#RiversideNorthSubstation">
+        <rdf:type rdf:resource="http://w3id.org/impactont#Thing"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="#RiversideSouthSubstation">
+        <rdf:type rdf:resource="http://w3id.org/impactont#Thing"/>
+    </owl:NamedIndividual>
+
+    <!-- ===================================================================
+         Events.
+         =================================================================== -->
 
     <owl:NamedIndividual rdf:about="#FloodOfMarch2025">
-        <rdf:type rdf:resource="https://w3id.org/impactont#Event"/>
+        <rdf:type rdf:resource="http://w3id.org/impactont#Event"/>
     </owl:NamedIndividual>
 
+    <!-- ===================================================================
+         Impact 1: described as a pair of States (hasStateA / hasStateB).
+         The change is always State B minus State A.
+         =================================================================== -->
+
     <owl:NamedIndividual rdf:about="#ImpactOfFloodOfMarch2025OnRiversideTownEDI">
-        <rdf:type rdf:resource="https://w3id.org/impactont#Impact"/>
+        <rdf:type rdf:resource="http://w3id.org/impactont#Impact"/>
         <impact:hasProvenance rdf:resource="#FloodOfMarch2025"/>
         <impact:hasStateA rdf:resource="#StateBeforeFlood"/>
         <impact:hasStateB rdf:resource="#StateAfterFlood"/>
+        <!-- The overall impact comprises the impacts on the two substations -->
+        <impact:comprises rdf:resource="#ImpactOfFloodOfMarch2025OnNorthSubstation"/>
+        <impact:comprises rdf:resource="#ImpactOfFloodOfMarch2025OnSouthSubstation"/>
     </owl:NamedIndividual>
 
     <owl:NamedIndividual rdf:about="#StateBeforeFlood">
-        <rdf:type rdf:resource="https://w3id.org/impactont#State"/>
+        <rdf:type rdf:resource="http://w3id.org/impactont#State"/>
         <impact:hasTemporalLocation rdf:resource="#DayBeforeFlood"/>
-        <impact:hasModality rdf:datatype="http://www.w3.org/2001/XMLSchema#string">real</impact:hasModality>
+        <impact:hasModality rdf:resource="http://w3id.org/impactont#Real"/>
         <impact:isDefinedByIndicator rdf:resource="#EDIStateIndicator"/>
-        <impact:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">100</impact:hasValue>
+        <impact:hasIndicatorValue>
+            <impact:IndicatorValue>
+                <rdf:value rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">100</rdf:value>
+            </impact:IndicatorValue>
+        </impact:hasIndicatorValue>
     </owl:NamedIndividual>
 
     <owl:NamedIndividual rdf:about="#StateAfterFlood">
-        <rdf:type rdf:resource="https://w3id.org/impactont#State"/>
+        <rdf:type rdf:resource="http://w3id.org/impactont#State"/>
         <impact:hasTemporalLocation rdf:resource="#DayAfterFlood"/>
-        <impact:hasModality rdf:datatype="http://www.w3.org/2001/XMLSchema#string">real</impact:hasModality>
+        <impact:hasModality rdf:resource="http://w3id.org/impactont#Real"/>
         <impact:isDefinedByIndicator rdf:resource="#EDIStateIndicator"/>
-        <impact:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">32.4</impact:hasValue>
+        <impact:hasIndicatorValue>
+            <impact:IndicatorValue>
+                <rdf:value rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">32.4</rdf:value>
+            </impact:IndicatorValue>
+        </impact:hasIndicatorValue>
     </owl:NamedIndividual>
 
+    <!-- ===================================================================
+         Impacts 2 and 3: described directly as StateDeltas (hasStateDelta),
+         without quantifying a before and an after State. The flood took the
+         north substation's connections from 100% to 0% live (delta -100
+         percentage points) and left the south substation untouched (delta 0).
+         Both are real (monitored) deltas.
+         =================================================================== -->
+
+    <owl:NamedIndividual rdf:about="#ImpactOfFloodOfMarch2025OnNorthSubstation">
+        <rdf:type rdf:resource="http://w3id.org/impactont#Impact"/>
+        <impact:hasProvenance rdf:resource="#FloodOfMarch2025"/>
+        <impact:hasStateDelta rdf:resource="#NorthSubstationStateDelta"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="#NorthSubstationStateDelta">
+        <rdf:type rdf:resource="http://w3id.org/impactont#StateDelta"/>
+        <impact:hasTemporalLocation rdf:resource="#FloodPeriod"/>
+        <impact:hasModality rdf:resource="http://w3id.org/impactont#Real"/>
+        <impact:isDefinedByIndicator rdf:resource="#EDIStateIndicator"/>
+        <impact:hasIndicatorValueDelta>
+            <impact:IndicatorValueDelta>
+                <rdf:value rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-100</rdf:value>
+                <dcterms:source rdf:resource="#OutageLogMarch2025"/>
+            </impact:IndicatorValueDelta>
+        </impact:hasIndicatorValueDelta>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="#ImpactOfFloodOfMarch2025OnSouthSubstation">
+        <rdf:type rdf:resource="http://w3id.org/impactont#Impact"/>
+        <impact:hasProvenance rdf:resource="#FloodOfMarch2025"/>
+        <impact:hasStateDelta rdf:resource="#SouthSubstationStateDelta"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="#SouthSubstationStateDelta">
+        <rdf:type rdf:resource="http://w3id.org/impactont#StateDelta"/>
+        <impact:hasTemporalLocation rdf:resource="#FloodPeriod"/>
+        <impact:hasModality rdf:resource="http://w3id.org/impactont#Real"/>
+        <impact:isDefinedByIndicator rdf:resource="#EDIStateIndicator"/>
+        <impact:hasIndicatorValueDelta>
+            <impact:IndicatorValueDelta>
+                <rdf:value rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0</rdf:value>
+                <dcterms:source rdf:resource="#OutageLogMarch2025"/>
+            </impact:IndicatorValueDelta>
+        </impact:hasIndicatorValueDelta>
+    </owl:NamedIndividual>
+
+    <!-- ===================================================================
+         Impact 4: a targeted (counterfactual) StateDelta. The utility's
+         repair programme targets restoring 60 percentage points of live
+         connections by the end of April 2025. Nothing has happened yet, so
+         the delta's modality is Counterfactual.
+         =================================================================== -->
+
+    <owl:NamedIndividual rdf:about="#RepairProgrammeApril2025">
+        <rdf:type rdf:resource="http://w3id.org/impactont#Event"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="#TargetedImpactOfRepairProgrammeOnRiversideTownEDI">
+        <rdf:type rdf:resource="http://w3id.org/impactont#Impact"/>
+        <impact:hasProvenance rdf:resource="#RepairProgrammeApril2025"/>
+        <impact:hasStateDelta rdf:resource="#RepairProgrammeTargetedStateDelta"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="#RepairProgrammeTargetedStateDelta">
+        <rdf:type rdf:resource="http://w3id.org/impactont#StateDelta"/>
+        <impact:hasTemporalLocation rdf:resource="#RepairPeriod"/>
+        <impact:hasModality rdf:resource="http://w3id.org/impactont#Counterfactual"/>
+        <impact:isDefinedByIndicator rdf:resource="#EDIStateIndicator"/>
+        <impact:hasIndicatorValueDelta>
+            <impact:IndicatorValueDelta>
+                <rdf:value rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">60</rdf:value>
+            </impact:IndicatorValueDelta>
+        </impact:hasIndicatorValueDelta>
+    </owl:NamedIndividual>
+
+    <!-- ===================================================================
+         Temporal locations (OWL-Time).
+         =================================================================== -->
+
     <owl:NamedIndividual rdf:about="#DayBeforeFlood">
-        <rdf:type rdf:resource="https://w3id.org/impactont#TemporalLocation"/>
-        <impact:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-03-13T09:00:00.000Z</impact:hasValue>
+        <rdf:type rdf:resource="http://w3id.org/impactont#TemporalLocation"/>
+        <rdf:type rdf:resource="http://www.w3.org/2006/time#Instant"/>
+        <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">2025-03-13T09:00:00Z</time:inXSDDateTimeStamp>
     </owl:NamedIndividual>
 
     <owl:NamedIndividual rdf:about="#DayAfterFlood">
-        <rdf:type rdf:resource="https://w3id.org/impactont#TemporalLocation"/>
-        <impact:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-03-15T09:00:00.000Z</impact:hasValue>
+        <rdf:type rdf:resource="http://w3id.org/impactont#TemporalLocation"/>
+        <rdf:type rdf:resource="http://www.w3.org/2006/time#Instant"/>
+        <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">2025-03-15T09:00:00Z</time:inXSDDateTimeStamp>
     </owl:NamedIndividual>
 
+    <owl:NamedIndividual rdf:about="#FloodPeriod">
+        <rdf:type rdf:resource="http://w3id.org/impactont#TemporalLocation"/>
+        <rdf:type rdf:resource="http://www.w3.org/2006/time#ProperInterval"/>
+        <time:hasBeginning rdf:resource="#DayBeforeFlood"/>
+        <time:hasEnd rdf:resource="#DayAfterFlood"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="#RepairPeriod">
+        <rdf:type rdf:resource="http://w3id.org/impactont#TemporalLocation"/>
+        <rdf:type rdf:resource="http://www.w3.org/2006/time#ProperInterval"/>
+        <time:hasBeginning rdf:resource="#DayAfterFlood"/>
+        <time:hasEnd rdf:resource="#EndOfApril2025"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="#EndOfApril2025">
+        <rdf:type rdf:resource="http://www.w3.org/2006/time#Instant"/>
+        <time:inXSDDateTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTimeStamp">2025-04-30T23:59:59Z</time:inXSDDateTimeStamp>
+    </owl:NamedIndividual>
+
+    <!-- ===================================================================
+         Indicator and sources.
+         =================================================================== -->
+
     <owl:NamedIndividual rdf:about="#EDIStateIndicator">
-        <rdf:type rdf:resource="https://w3id.org/impactont#Indicator"/>
-        <impact:hasDefinition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">
-            Indicator for the state of Riverside Town's electricity distribution infrastructure, expressed as the percentage of connections that are 'live'.
-        </impact:hasDefinition>
-        <impact:hasRationale rdf:datatype="http://www.w3.org/2001/XMLSchema#string">TODO.</impact:hasRationale>
-        <impact:hasUnitOfMeasure rdf:datatype="http://www.w3.org/2001/XMLSchema#string">percentage</impact:hasUnitOfMeasure>
+        <rdf:type rdf:resource="http://w3id.org/impactont#Indicator"/>
+        <dcterms:description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Indicator for the state of Riverside Town's electricity distribution infrastructure, expressed as the percentage of connections that are 'live'. Unit of measure: percentage.</dcterms:description>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="#OutageLogMarch2025">
+        <dcterms:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Riverside Town utility outage log, March 2025</dcterms:title>
     </owl:NamedIndividual>
 
 </rdf:RDF>
