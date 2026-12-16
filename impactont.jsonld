@@ -1,198 +1,69 @@
 [
   {
-    "@id": "http://w3id.org/impactont#hasIndicatorValue",
+    "@id": "http://w3id.org/impactont#comprises",
     "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
+      "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "http://www.w3.org/2002/07/owl#TransitiveProperty"
     ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
-        "@value": "Assigns a time-dependent value to an indicator in the context of a state."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#domain": [
-      {
-        "@id": "http://w3id.org/impactont#State"
+        "@language": "en",
+        "@value": "A generic part-whole relation: any individual may comprise any other individual. It is typically used to nest instances of a class inside another instance of the same class or of a parent class, e.g. an Impact that comprises other Impacts, a Thing that comprises other Things, an Event that comprises other Events, a State that comprises other States, or a Process that comprises Events. The property is transitive. It supersedes the deprecated properties 'comprisesEvent', 'comprisesEvents' and 'comprisesState', which are now sub-properties of 'comprises'."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "hasIndicatorValue"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#range": [
-      {
-        "@id": "http://w3id.org/impactont#IndicatorValue"
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/impactont#Indicator",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@value": "Must have a description and a unit of measure. Can optionally have a rationale."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@value": "Indicator"
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#definition": [
-      {
-        "@value": "A convention for indicating the state of a thing."
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/impactont",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Ontology"
-    ],
-    "http://purl.org/dc/terms/description": [
-      {
-        "@language": "en",
-        "@value": "An ontology for describing how events impact things."
-      }
-    ],
-    "http://purl.org/dc/terms/title": [
-      {
-        "@language": "en",
-        "@value": "Impact Ontology"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#versionInfo": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#string",
-        "@value": "4.0.0"
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/impactont#Real",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#NamedIndividual",
-      "http://www.w3.org/2004/02/skos/core#Concept",
-      "http://w3id.org/impactont#Modality"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Real"
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#definition": [
-      {
-        "@value": "State or StateDelta of this modality describes what actually is or was the case, e.g. a monitored state or a measured change."
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#inScheme": [
-      {
-        "@id": "http://w3id.org/impactont#ModalityScheme"
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#prefLabel": [
-      {
-        "@language": "en",
-        "@value": "real"
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#topConceptOf": [
-      {
-        "@id": "http://w3id.org/impactont#ModalityScheme"
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/impactont#hasState",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#domain": [
-      {
-        "@id": "http://w3id.org/impactont#Thing"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "hasState"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#range": [
-      {
-        "@id": "http://w3id.org/impactont#State"
+        "@value": "comprises"
       }
     ],
     "http://www.w3.org/2002/07/owl#inverseOf": [
       {
-        "@id": "http://w3id.org/impactont#isStateOf"
+        "@id": "http://w3id.org/impactont#isPartOf"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#definition": [
+      {
+        "@value": "Relates a whole to its parts."
       }
     ]
   },
   {
-    "@id": "http://w3id.org/impactont#Impact",
+    "@id": "http://w3id.org/impactont#Process",
     "@type": [
       "http://www.w3.org/2002/07/owl#Class"
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
-        "@value": "Impact"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
-      {
-        "@id": "http://w3id.org/impactont#Event"
-      },
-      {
-        "@id": "_:N660a126be92b44ff904f5d305a126c5c"
+        "@value": "Process"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#definition": [
       {
-        "@value": "An event with an identifiable provenance."
+        "@value": "A series of interrelated or interacting events."
       }
     ]
   },
   {
-    "@id": "_:N660a126be92b44ff904f5d305a126c5c",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Restriction"
-    ],
-    "http://www.w3.org/2002/07/owl#onProperty": [
-      {
-        "@id": "http://w3id.org/impactont#hasProvenance"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#someValuesFrom": [
-      {
-        "@id": "http://w3id.org/impactont#Event"
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/impactont#TemporalLocation",
+    "@id": "http://w3id.org/impactont#SpatialLocation",
     "@type": [
       "http://www.w3.org/2002/07/owl#Class"
     ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "A point in time is a single time:Instant, while a period in time is defined by two distinct time:Instants (typically using the time:ProperInterval class)."
+        "@value": "This should be described using a spatial ontology, such as the GeoSPARQL Ontology (https://www.ogc.org/standards/geosparql/)."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "TemporalLocation"
+        "@value": "SpatialLocation"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#definition": [
       {
-        "@value": "The point or period in time at or during which a thing occurs, expressed in terms of the OWL-Time ontology."
+        "@value": "The point or region in space at or within which a thing occurs."
       }
     ]
   },
@@ -220,352 +91,59 @@
     ]
   },
   {
-    "@id": "http://w3id.org/impactont#hasStateA",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@language": "en",
-        "@value": "The reference State of the change that constitutes the Event: typically the 'before' state, or the baseline (counterfactual) state. The change is always understood as State B minus State A."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#domain": [
-      {
-        "@id": "http://w3id.org/impactont#Event"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "hasStateA"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#range": [
-      {
-        "@id": "http://w3id.org/impactont#State"
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/impactont#IndicatorValue",
+    "@id": "http://w3id.org/impactont#State",
     "@type": [
       "http://www.w3.org/2002/07/owl#Class"
     ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@value": "Must have an rdf:value. Can optionally have a dcterms:source."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@value": "IndicatorValue"
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#definition": [
-      {
-        "@value": "The time-dependent value assigned to the indicator that defines the state in question."
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/impactont#hasTemporalLocation",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#domain": [
-      {
-        "@id": "http://w3id.org/impactont#Thing"
-      }
-    ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "hasTemporalLocation"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#range": [
-      {
-        "@id": "http://w3id.org/impactont#TemporalLocation"
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/impactont#Thing",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@value": "Thing extends owl:Thing with the property of 'hasState'."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Thing"
+        "@value": "State"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
       {
-        "@id": "http://www.w3.org/2002/07/owl#Thing"
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/impactont#hasIndicatorValueDelta",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@value": "Assigns a change in value to an indicator in the context of a state delta. Used on a StateDelta where 'hasIndicatorValue' would be used on a State. Not a sub-property of 'hasIndicatorValue'."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#domain": [
-      {
-        "@id": "http://w3id.org/impactont#StateDelta"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "hasIndicatorValueDelta"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#range": [
-      {
-        "@id": "http://w3id.org/impactont#IndicatorValueDelta"
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/impactont#comprisesEvents",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
-    ],
-    "http://purl.org/dc/terms/isReplacedBy": [
-      {
-        "@id": "http://w3id.org/impactont#comprises"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@language": "en",
-        "@value": "Deprecated: use 'comprises' instead. Retained as a sub-property of 'comprises' for backward compatibility."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#domain": [
-      {
-        "@id": "http://w3id.org/impactont#Event"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "comprisesEvents"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#range": [
-      {
-        "@id": "http://w3id.org/impactont#Event"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#subPropertyOf": [
-      {
-        "@id": "http://w3id.org/impactont#comprises"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#deprecated": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
-        "@value": true
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/impactont#hasStateB",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@language": "en",
-        "@value": "The resulting State of the change that constitutes the Event: typically the 'after' state, or the project (real) state. The change is always understood as State B minus State A."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#domain": [
-      {
-        "@id": "http://w3id.org/impactont#Event"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "hasStateB"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#range": [
-      {
-        "@id": "http://w3id.org/impactont#State"
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/impactont#Modality",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@language": "en",
-        "@value": "A closed enumeration of the two concepts in the Modality concept scheme. Each concept is both a skos:Concept and an instance of this class."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Modality"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#equivalentClass": [
-      {
-        "@id": "_:N3a27e2ef7f0b4fdfa5d8a2bebf28e061"
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#definition": [
-      {
-        "@value": "The epistemic status of a State or StateDelta: whether it describes what actually is or was the case (real), or what would be, would have been, or is expected to be the case (counterfactual)."
-      }
-    ]
-  },
-  {
-    "@id": "_:N3a27e2ef7f0b4fdfa5d8a2bebf28e061",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://www.w3.org/2002/07/owl#oneOf": [
-      {
-        "@list": [
-          {
-            "@id": "http://w3id.org/impactont#Real"
-          },
-          {
-            "@id": "http://w3id.org/impactont#Counterfactual"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/impactont#hasModality",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@language": "en",
-        "@value": "Assigns a modality to a State or a StateDelta. The value must be one of the concepts of the Modality concept scheme, i.e. 'Real' or 'Counterfactual'. Note: prior to this version, 'hasModality' was a datatype property taking the string literals 'real' and 'counterfactual'; data using those literals must be migrated to the concept IRIs."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#domain": [
-      {
-        "@id": "_:Ncbe9745b746a4dfda39298df407431e7"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "hasModality"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#range": [
-      {
-        "@id": "http://w3id.org/impactont#Modality"
-      }
-    ]
-  },
-  {
-    "@id": "_:Ncbe9745b746a4dfda39298df407431e7",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://www.w3.org/2002/07/owl#unionOf": [
-      {
-        "@list": [
-          {
-            "@id": "http://w3id.org/impactont#State"
-          },
-          {
-            "@id": "http://w3id.org/impactont#StateDelta"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/impactont#ModalityScheme",
-    "@type": [
-      "http://www.w3.org/2004/02/skos/core#ConceptScheme"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "ModalityScheme"
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#definition": [
-      {
-        "@value": "The concept scheme that enumerates the modalities a State or StateDelta can have."
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#hasTopConcept": [
-      {
-        "@id": "http://w3id.org/impactont#Real"
+        "@id": "_:Ne1f4d813b9694c58a8c59a4a5b7b4be7"
       },
       {
-        "@id": "http://w3id.org/impactont#Counterfactual"
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#prefLabel": [
-      {
-        "@language": "en",
-        "@value": "Modality concept scheme"
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/impactont#Counterfactual",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#NamedIndividual",
-      "http://www.w3.org/2004/02/skos/core#Concept",
-      "http://w3id.org/impactont#Modality"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Counterfactual"
+        "@id": "_:N67295de0d1fd4cea8d6ebb26ef87ae8e"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#definition": [
       {
-        "@value": "A State or StateDelta of this modality describes what would be, would have been, or is expected to be the case rather than what actually is or was, e.g. a baseline scenario or a targeted (projected) change."
+        "@value": "The condition of a thing at a specific point in time, expressed in terms of one or more indicator-value pairs."
+      }
+    ]
+  },
+  {
+    "@id": "_:Ne1f4d813b9694c58a8c59a4a5b7b4be7",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Restriction"
+    ],
+    "http://www.w3.org/2002/07/owl#allValuesFrom": [
+      {
+        "@id": "http://w3id.org/impactont#TemporalLocation"
       }
     ],
-    "http://www.w3.org/2004/02/skos/core#inScheme": [
+    "http://www.w3.org/2002/07/owl#onProperty": [
       {
-        "@id": "http://w3id.org/impactont#ModalityScheme"
+        "@id": "http://w3id.org/impactont#hasTemporalLocation"
+      }
+    ]
+  },
+  {
+    "@id": "_:N67295de0d1fd4cea8d6ebb26ef87ae8e",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Restriction"
+    ],
+    "http://www.w3.org/2002/07/owl#allValuesFrom": [
+      {
+        "@id": "http://w3id.org/impactont#Event"
       }
     ],
-    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+    "http://www.w3.org/2002/07/owl#onProperty": [
       {
-        "@language": "en",
-        "@value": "counterfactual"
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#topConceptOf": [
-      {
-        "@id": "http://w3id.org/impactont#ModalityScheme"
+        "@id": "http://w3id.org/impactont#hasProvenance"
       }
     ]
   },
@@ -614,92 +192,198 @@
     ]
   },
   {
-    "@id": "http://w3id.org/impactont#IndicatorValueDelta",
+    "@id": "http://w3id.org/impactont#IndicatorValue",
     "@type": [
       "http://www.w3.org/2002/07/owl#Class"
     ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
-        "@value": "Must have an rdf:value, expressed in the unit of measure of the indicator. Can optionally have a dcterms:source. Distinct from IndicatorValue: an IndicatorValueDelta is a change in an indicator's value, not a value of the indicator."
+        "@value": "Must have an rdf:value. Can optionally have a dcterms:source."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
-        "@value": "IndicatorValueDelta"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#disjointWith": [
-      {
-        "@id": "http://w3id.org/impactont#IndicatorValue"
+        "@value": "IndicatorValue"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#definition": [
       {
-        "@value": "The difference between the values assigned to the same indicator in two states (State B minus State A), in the context of a StateDelta."
+        "@value": "The time-dependent value assigned to the indicator that defines the state in question."
       }
     ]
   },
   {
-    "@id": "http://w3id.org/impactont#Process",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@value": "Process"
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#definition": [
-      {
-        "@value": "A series of interrelated or interacting events."
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/impactont#hasSpatialLocation",
+    "@id": "http://w3id.org/impactont#comprisesEvents",
     "@type": [
       "http://www.w3.org/2002/07/owl#ObjectProperty"
     ],
+    "http://purl.org/dc/terms/isReplacedBy": [
+      {
+        "@id": "http://w3id.org/impactont#comprises"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Deprecated: use 'comprises' instead. Retained as a sub-property of 'comprises' for backward compatibility."
+      }
+    ],
     "http://www.w3.org/2000/01/rdf-schema#domain": [
       {
-        "@id": "http://w3id.org/impactont#Thing"
+        "@id": "http://w3id.org/impactont#Event"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "hasSpatialLocation"
+        "@value": "comprisesEvents"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#range": [
       {
-        "@id": "http://w3id.org/impactont#SpatialLocation"
+        "@id": "http://w3id.org/impactont#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subPropertyOf": [
+      {
+        "@id": "http://w3id.org/impactont#comprises"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#deprecated": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
       }
     ]
   },
   {
-    "@id": "http://w3id.org/impactont#StateDelta",
+    "@id": "http://w3id.org/impactont#Counterfactual",
     "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
+      "http://www.w3.org/2002/07/owl#NamedIndividual",
+      "http://www.w3.org/2004/02/skos/core#Concept",
+      "http://w3id.org/impactont#Modality"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Counterfactual"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#definition": [
+      {
+        "@value": "A State or an Event of this modality describes what would be, would have been, or is expected to be the case rather than what actually is or was, e.g. a baseline scenario or a targeted (projected) change."
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#inScheme": [
+      {
+        "@id": "http://w3id.org/impactont#ModalityScheme"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+      {
+        "@language": "en",
+        "@value": "counterfactual"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#topConceptOf": [
+      {
+        "@id": "http://w3id.org/impactont#ModalityScheme"
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/impactont#hasProvenance",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
     ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
-        "@language": "en",
-        "@value": "A StateDelta describes the change that constitutes an Event directly, as an alternative to describing it as a pair of States via 'hasStateA' and 'hasStateB'. The sign convention is always State B minus State A, so that, for example, a reduction in emissions is a negative delta. A StateDelta has a modality like a State does: a targeted or projected change is a counterfactual delta, while a monitored, measured change is a real delta. Its temporal location is the period over which the change occurs or is expected to occur (typically a time:ProperInterval). An Event should have at most one StateDelta per Indicator."
+        "@value": "This property is used on the Event, State and Impact classes. The range should always be an Event."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "StateDelta"
+        "@value": "hasProvenance"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://w3id.org/impactont#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/impactont#hasModality",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Assigns a modality to a State or an Event. The value must be one of the concepts of the Modality concept scheme, i.e. 'Real' or 'Counterfactual'. Note: prior to this version, 'hasModality' was a datatype property taking the string literals 'real' and 'counterfactual'; data using those literals must be migrated to the concept IRIs."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "_:N71a741bcd4cc4f23989f6ab0fd9a795c"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "hasModality"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://w3id.org/impactont#Modality"
+      }
+    ]
+  },
+  {
+    "@id": "_:N71a741bcd4cc4f23989f6ab0fd9a795c",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2002/07/owl#unionOf": [
+      {
+        "@list": [
+          {
+            "@id": "http://w3id.org/impactont#State"
+          },
+          {
+            "@id": "http://w3id.org/impactont#Event"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/impactont#Event",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "An Event is itself the change (the state delta): it is expressed in terms of one Indicator ('isDefinedByIndicator') and carries the change in that indicator's value ('hasIndicatorValueDelta', State B minus State A, so that, for example, a reduction in emissions is a negative delta). The States from which the delta was computed may be given as well ('hasStateA', the reference or counterfactual state, and 'hasStateB', the resulting or real state), and when they are, their Indicator is the Event's. An Event has a modality like a State does: a targeted or projected change is a counterfactual Event, a monitored, measured change a real Event. Its temporal location is the period over which the change occurs or is expected to occur (typically a time:ProperInterval), which is why an Event is not a prov:InstantaneousEvent. A change in several indicators is an Event that comprises an Event per indicator (see 'comprises'); an Event may comprise other Events."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Event"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
       {
-        "@id": "_:N544b38041d8740c5839249f50a243922"
+        "@id": "_:Na483b5ceb964421c851e5776f37c3e70"
       },
       {
-        "@id": "_:Ndc20d2f544174b36985a562a7d62f2a3"
+        "@id": "_:N0ea64bef815344c28fc6e2153d0e8b3a"
+      },
+      {
+        "@id": "_:Nf785deaa7a534b9ab2ceae0e187e250c"
       }
     ],
     "http://www.w3.org/2002/07/owl#disjointWith": [
@@ -707,14 +391,19 @@
         "@id": "http://w3id.org/impactont#State"
       }
     ],
+    "http://www.w3.org/2002/07/owl#equivalentClass": [
+      {
+        "@id": "http://purl.org/dc/dcmitype/Event"
+      }
+    ],
     "http://www.w3.org/2004/02/skos/core#definition": [
       {
-        "@value": "The difference between two States of a thing, expressed in terms of one or more indicator-value-delta pairs, without necessarily quantifying either State."
+        "@value": "A change in the state of an impactont:Thing."
       }
     ]
   },
   {
-    "@id": "_:N544b38041d8740c5839249f50a243922",
+    "@id": "_:Na483b5ceb964421c851e5776f37c3e70",
     "@type": [
       "http://www.w3.org/2002/07/owl#Restriction"
     ],
@@ -730,7 +419,7 @@
     ]
   },
   {
-    "@id": "_:Ndc20d2f544174b36985a562a7d62f2a3",
+    "@id": "_:N0ea64bef815344c28fc6e2153d0e8b3a",
     "@type": [
       "http://www.w3.org/2002/07/owl#Restriction"
     ],
@@ -742,6 +431,128 @@
     "http://www.w3.org/2002/07/owl#onProperty": [
       {
         "@id": "http://w3id.org/impactont#hasModality"
+      }
+    ]
+  },
+  {
+    "@id": "_:Nf785deaa7a534b9ab2ceae0e187e250c",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Restriction"
+    ],
+    "http://www.w3.org/2002/07/owl#allValuesFrom": [
+      {
+        "@id": "http://w3id.org/impactont#Event"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#onProperty": [
+      {
+        "@id": "http://w3id.org/impactont#hasProvenance"
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/impactont#hasStateA",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "The reference State of the change that constitutes the Event: typically the 'before' state, or the baseline (counterfactual) state. The change is always understood as State B minus State A."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://w3id.org/impactont#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "hasStateA"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://w3id.org/impactont#State"
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/impactont#Indicator",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Must have a description and a unit of measure. Can optionally have a rationale."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Indicator"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#definition": [
+      {
+        "@value": "A convention for indicating the state of a thing."
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/impactont#Thing",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Thing extends owl:Thing with the property of 'hasState'."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Thing"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "http://www.w3.org/2002/07/owl#Thing"
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/impactont#Real",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#NamedIndividual",
+      "http://www.w3.org/2004/02/skos/core#Concept",
+      "http://w3id.org/impactont#Modality"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Real"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#definition": [
+      {
+        "@value": "A State or an Event of this modality describes what actually is or was the case, e.g. a monitored state or a measured change."
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#inScheme": [
+      {
+        "@id": "http://w3id.org/impactont#ModalityScheme"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+      {
+        "@language": "en",
+        "@value": "real"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#topConceptOf": [
+      {
+        "@id": "http://w3id.org/impactont#ModalityScheme"
       }
     ]
   },
@@ -773,25 +584,156 @@
     ]
   },
   {
-    "@id": "http://w3id.org/impactont#SpatialLocation",
+    "@id": "http://w3id.org/impactont#hasState",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://w3id.org/impactont#Thing"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "hasState"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://w3id.org/impactont#State"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#inverseOf": [
+      {
+        "@id": "http://w3id.org/impactont#isStateOf"
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/impactont#TemporalLocation",
     "@type": [
       "http://www.w3.org/2002/07/owl#Class"
     ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "This should be described using a spatial ontology, such as the GeoSPARQL Ontology (https://www.ogc.org/standards/geosparql/)."
+        "@value": "A point in time is a single time:Instant, while a period in time is defined by two distinct time:Instants (typically using the time:ProperInterval class)."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "SpatialLocation"
+        "@value": "TemporalLocation"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#definition": [
       {
-        "@value": "The point or region in space at or within which a thing occurs."
+        "@value": "The point or period in time at or during which a thing occurs, expressed in terms of the OWL-Time ontology."
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/impactont#hasIndicatorValueDelta",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Assigns a change in value to an indicator in the context of an Event. Used on an Event where 'hasIndicatorValue' would be used on a State. Not a sub-property of 'hasIndicatorValue'."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://w3id.org/impactont#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "hasIndicatorValueDelta"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://w3id.org/impactont#IndicatorValueDelta"
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/impactont#ModalityScheme",
+    "@type": [
+      "http://www.w3.org/2004/02/skos/core#ConceptScheme"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "ModalityScheme"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#definition": [
+      {
+        "@value": "The concept scheme that enumerates the modalities a State or an Event can have."
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#hasTopConcept": [
+      {
+        "@id": "http://w3id.org/impactont#Real"
+      },
+      {
+        "@id": "http://w3id.org/impactont#Counterfactual"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#prefLabel": [
+      {
+        "@language": "en",
+        "@value": "Modality concept scheme"
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/impactont#Modality",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "A closed enumeration of the two concepts in the Modality concept scheme. Each concept is both a skos:Concept and an instance of this class."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Modality"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#equivalentClass": [
+      {
+        "@id": "_:Nb44caf5844544958a2de74ec686e9af2"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#definition": [
+      {
+        "@value": "The epistemic status of a State or an Event: whether it describes what actually is or was the case (real), or what would be, would have been, or is expected to be the case (counterfactual)."
+      }
+    ]
+  },
+  {
+    "@id": "_:Nb44caf5844544958a2de74ec686e9af2",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2002/07/owl#oneOf": [
+      {
+        "@list": [
+          {
+            "@id": "http://w3id.org/impactont#Real"
+          },
+          {
+            "@id": "http://w3id.org/impactont#Counterfactual"
+          }
+        ]
       }
     ]
   },
@@ -803,12 +745,12 @@
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "Identifies the Indicator in terms of which a State or a StateDelta is expressed."
+        "@value": "Identifies the Indicator in terms of which a State or an Event is expressed: for a State, the indicator whose value the State carries ('hasIndicatorValue'); for an Event, the indicator whose change the Event carries ('hasIndicatorValueDelta'). An Event is expressed in terms of one Indicator; a change in several indicators is an Event that comprises an Event per indicator."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#domain": [
       {
-        "@id": "_:Nff6f168e0ce047149169151d396349b7"
+        "@id": "_:N16121d14af3446ce92b251fcf2e79f4a"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -829,7 +771,7 @@
     ]
   },
   {
-    "@id": "_:Nff6f168e0ce047149169151d396349b7",
+    "@id": "_:N16121d14af3446ce92b251fcf2e79f4a",
     "@type": [
       "http://www.w3.org/2002/07/owl#Class"
     ],
@@ -840,68 +782,38 @@
             "@id": "http://w3id.org/impactont#State"
           },
           {
-            "@id": "http://w3id.org/impactont#StateDelta"
+            "@id": "http://w3id.org/impactont#Event"
           }
         ]
       }
     ]
   },
   {
-    "@id": "http://w3id.org/impactont#Event",
+    "@id": "http://w3id.org/impactont#Impact",
     "@type": [
       "http://www.w3.org/2002/07/owl#Class"
     ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@value": "An Event may comprise other Events (see 'comprises'). The change that constitutes an Event is described either by a pair of States ('hasStateA' and 'hasStateB'), or by a StateDelta ('hasStateDelta')."
-      }
-    ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
-        "@language": "en",
-        "@value": "Event"
+        "@value": "Impact"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
       {
-        "@id": "_:N78d85ef445fa4ca3ae995b766100b13b"
+        "@id": "http://w3id.org/impactont#Event"
       },
       {
-        "@id": "_:N6b880bdde9824d0087b884d9554a38fc"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#equivalentClass": [
-      {
-        "@id": "http://purl.org/dc/dcmitype/Event"
-      },
-      {
-        "@id": "http://www.w3.org/ns/prov#InstantaneousEvent"
+        "@id": "_:Nc27727e481ba435896bbc372f812dd3c"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#definition": [
       {
-        "@value": "A change in the state of an impactont:Thing."
+        "@value": "An event with an identifiable provenance."
       }
     ]
   },
   {
-    "@id": "_:N78d85ef445fa4ca3ae995b766100b13b",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Restriction"
-    ],
-    "http://www.w3.org/2002/07/owl#allValuesFrom": [
-      {
-        "@id": "http://w3id.org/impactont#TemporalLocation"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#onProperty": [
-      {
-        "@id": "http://w3id.org/impactont#hasTemporalLocation"
-      }
-    ]
-  },
-  {
-    "@id": "_:N6b880bdde9824d0087b884d9554a38fc",
+    "@id": "_:Nc27727e481ba435896bbc372f812dd3c",
     "@type": [
       "http://www.w3.org/2002/07/owl#Restriction"
     ],
@@ -917,24 +829,97 @@
     ]
   },
   {
-    "@id": "http://w3id.org/impactont#hasProvenance",
+    "@id": "http://w3id.org/impactont#hasIndicatorValue",
     "@type": [
       "http://www.w3.org/2002/07/owl#ObjectProperty"
     ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
-        "@value": "This property is used on the Event, State and Impact classes. The range should always be an Event."
+        "@value": "Assigns a time-dependent value to an indicator in the context of a state."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://w3id.org/impactont#State"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "hasProvenance"
+        "@value": "hasIndicatorValue"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#range": [
       {
-        "@id": "http://w3id.org/impactont#Event"
+        "@id": "http://w3id.org/impactont#IndicatorValue"
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/impactont#hasSpatialLocation",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://w3id.org/impactont#Thing"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "hasSpatialLocation"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://w3id.org/impactont#SpatialLocation"
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/impactont#hasTemporalLocation",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Locates a Thing or an Event in time. For an Event the location is always a period - the period over which the change occurs or is expected to occur."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "_:Nf3cb602aaf46405b8a135c6f418ef508"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "hasTemporalLocation"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://w3id.org/impactont#TemporalLocation"
+      }
+    ]
+  },
+  {
+    "@id": "_:Nf3cb602aaf46405b8a135c6f418ef508",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2002/07/owl#unionOf": [
+      {
+        "@list": [
+          {
+            "@id": "http://w3id.org/impactont#Thing"
+          },
+          {
+            "@id": "http://w3id.org/impactont#Event"
+          }
+        ]
       }
     ]
   },
@@ -956,7 +941,7 @@
     ],
     "http://www.w3.org/2000/01/rdf-schema#domain": [
       {
-        "@id": "_:Naaca524b75d44bb6ba452cf67d90305d"
+        "@id": "_:N23ef1f91469843f6866918b427e547c5"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -983,7 +968,7 @@
     ]
   },
   {
-    "@id": "_:Naaca524b75d44bb6ba452cf67d90305d",
+    "@id": "_:N23ef1f91469843f6866918b427e547c5",
     "@type": [
       "http://www.w3.org/2002/07/owl#Class"
     ],
@@ -1001,71 +986,14 @@
     ]
   },
   {
-    "@id": "http://w3id.org/impactont#State",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "State"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
-      {
-        "@id": "_:N369c816a40004ab8a3dda4bf83dae1f6"
-      },
-      {
-        "@id": "_:N5d4b4d21a0a64b7d9a5b6fdaf2e7924c"
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#definition": [
-      {
-        "@value": "The condition of a thing at a specific point in time, expressed in terms of one or more indicator-value pairs."
-      }
-    ]
-  },
-  {
-    "@id": "_:N369c816a40004ab8a3dda4bf83dae1f6",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Restriction"
-    ],
-    "http://www.w3.org/2002/07/owl#allValuesFrom": [
-      {
-        "@id": "http://w3id.org/impactont#TemporalLocation"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#onProperty": [
-      {
-        "@id": "http://w3id.org/impactont#hasTemporalLocation"
-      }
-    ]
-  },
-  {
-    "@id": "_:N5d4b4d21a0a64b7d9a5b6fdaf2e7924c",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Restriction"
-    ],
-    "http://www.w3.org/2002/07/owl#allValuesFrom": [
-      {
-        "@id": "http://w3id.org/impactont#Event"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#onProperty": [
-      {
-        "@id": "http://w3id.org/impactont#hasProvenance"
-      }
-    ]
-  },
-  {
-    "@id": "http://w3id.org/impactont#hasStateDelta",
+    "@id": "http://w3id.org/impactont#hasStateB",
     "@type": [
       "http://www.w3.org/2002/07/owl#ObjectProperty"
     ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "Describes the change that constitutes the Event as a StateDelta, i.e. without having to quantify a before and an after State, or a counterfactual and a real State. An Event should have at most one StateDelta per Indicator."
+        "@value": "The resulting State of the change that constitutes the Event: typically the 'after' state, or the project (real) state. The change is always understood as State B minus State A."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#domain": [
@@ -1076,41 +1004,62 @@
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "hasStateDelta"
+        "@value": "hasStateB"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#range": [
       {
-        "@id": "http://w3id.org/impactont#StateDelta"
+        "@id": "http://w3id.org/impactont#State"
       }
     ]
   },
   {
-    "@id": "http://w3id.org/impactont#comprises",
+    "@id": "http://w3id.org/impactont#IndicatorValueDelta",
     "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty",
-      "http://www.w3.org/2002/07/owl#TransitiveProperty"
+      "http://www.w3.org/2002/07/owl#Class"
     ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
-        "@language": "en",
-        "@value": "A generic part-whole relation: any individual may comprise any other individual. It is typically used to nest instances of a class inside another instance of the same class or of a parent class, e.g. an Impact that comprises other Impacts, a Thing that comprises other Things, an Event that comprises other Events, a State that comprises other States, or a Process that comprises Events. The property is transitive. It supersedes the deprecated properties 'comprisesEvent', 'comprisesEvents' and 'comprisesState', which are now sub-properties of 'comprises'."
+        "@value": "Must have an rdf:value, expressed in the unit of measure of the indicator. Can optionally have a dcterms:source. Distinct from IndicatorValue: an IndicatorValueDelta is a change in an indicator's value, not a value of the indicator."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
-        "@language": "en",
-        "@value": "comprises"
+        "@value": "IndicatorValueDelta"
       }
     ],
-    "http://www.w3.org/2002/07/owl#inverseOf": [
+    "http://www.w3.org/2002/07/owl#disjointWith": [
       {
-        "@id": "http://w3id.org/impactont#isPartOf"
+        "@id": "http://w3id.org/impactont#IndicatorValue"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#definition": [
       {
-        "@value": "Relates a whole to its parts."
+        "@value": "The difference between the values assigned to the same indicator in two states (State B minus State A), in the context of an Event."
+      }
+    ]
+  },
+  {
+    "@id": "http://w3id.org/impactont",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Ontology"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@language": "en",
+        "@value": "An ontology for describing how events impact things."
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Impact Ontology"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#versionInfo": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#string",
+        "@value": "4.0.0"
       }
     ]
   }

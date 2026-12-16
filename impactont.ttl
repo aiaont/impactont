@@ -2,7 +2,6 @@
 @prefix dcmitype: <http://purl.org/dc/dcmitype/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
@@ -57,8 +56,8 @@
 
 :hasIndicatorValueDelta a owl:ObjectProperty ;
     rdfs:label "hasIndicatorValueDelta"@en ;
-    rdfs:comment "Assigns a change in value to an indicator in the context of a state delta. Used on a StateDelta where 'hasIndicatorValue' would be used on a State. Not a sub-property of 'hasIndicatorValue'." ;
-    rdfs:domain :StateDelta ;
+    rdfs:comment "Assigns a change in value to an indicator in the context of an Event. Used on an Event where 'hasIndicatorValue' would be used on a State. Not a sub-property of 'hasIndicatorValue'." ;
+    rdfs:domain :Event ;
     rdfs:range :IndicatorValueDelta .
 
 :hasSpatialLocation a owl:ObjectProperty ;
@@ -84,12 +83,6 @@
     rdfs:domain :Event ;
     rdfs:range :State .
 
-:hasStateDelta a owl:ObjectProperty ;
-    rdfs:label "hasStateDelta"@en ;
-    rdfs:comment "Describes the change that constitutes the Event as a StateDelta, i.e. without having to quantify a before and an after State, or a counterfactual and a real State. An Event should have at most one StateDelta per Indicator."@en ;
-    rdfs:domain :Event ;
-    rdfs:range :StateDelta .
-
 :impacts a owl:ObjectProperty ;
     rdfs:label "impacts"@en ;
     rdfs:domain :Event ;
@@ -98,9 +91,9 @@
 
 :isDefinedByIndicator a owl:ObjectProperty ;
     rdfs:label "isDefinedByIndicator"@en ;
-    rdfs:comment "Identifies the Indicator in terms of which a State or a StateDelta is expressed."@en ;
+    rdfs:comment "Identifies the Indicator in terms of which a State or an Event is expressed: for a State, the indicator whose value the State carries ('hasIndicatorValue'); for an Event, the indicator whose change the Event carries ('hasIndicatorValueDelta'). An Event is expressed in terms of one Indicator; a change in several indicators is an Event that comprises an Event per indicator."@en ;
     rdfs:domain [ a owl:Class ;
-            owl:unionOf ( :State :StateDelta ) ] ;
+            owl:unionOf ( :State :Event ) ] ;
     rdfs:range :Indicator ;
     owl:inverseOf :definesState .
 
@@ -113,7 +106,7 @@
     rdfs:label "IndicatorValueDelta" ;
     rdfs:comment "Must have an rdf:value, expressed in the unit of measure of the indicator. Can optionally have a dcterms:source. Distinct from IndicatorValue: an IndicatorValueDelta is a change in an indicator's value, not a value of the indicator." ;
     owl:disjointWith :IndicatorValue ;
-    skos:definition "The difference between the values assigned to the same indicator in two states (State B minus State A), in the context of a StateDelta." .
+    skos:definition "The difference between the values assigned to the same indicator in two states (State B minus State A), in the context of an Event." .
 
 :Process a owl:Class ;
     rdfs:label "Process" ;
@@ -126,9 +119,9 @@
 
 :hasModality a owl:ObjectProperty ;
     rdfs:label "hasModality"@en ;
-    rdfs:comment "Assigns a modality to a State or a StateDelta. The value must be one of the concepts of the Modality concept scheme, i.e. 'Real' or 'Counterfactual'. Note: prior to this version, 'hasModality' was a datatype property taking the string literals 'real' and 'counterfactual'; data using those literals must be migrated to the concept IRIs."@en ;
+    rdfs:comment "Assigns a modality to a State or an Event. The value must be one of the concepts of the Modality concept scheme, i.e. 'Real' or 'Counterfactual'. Note: prior to this version, 'hasModality' was a datatype property taking the string literals 'real' and 'counterfactual'; data using those literals must be migrated to the concept IRIs."@en ;
     rdfs:domain [ a owl:Class ;
-            owl:unionOf ( :State :StateDelta ) ] ;
+            owl:unionOf ( :State :Event ) ] ;
     rdfs:range :Modality .
 
 :isPartOf a owl:ObjectProperty,
@@ -141,7 +134,7 @@
         owl:NamedIndividual,
         skos:Concept ;
     rdfs:label "Counterfactual"@en ;
-    skos:definition "A State or StateDelta of this modality describes what would be, would have been, or is expected to be the case rather than what actually is or was, e.g. a baseline scenario or a targeted (projected) change." ;
+    skos:definition "A State or an Event of this modality describes what would be, would have been, or is expected to be the case rather than what actually is or was, e.g. a baseline scenario or a targeted (projected) change." ;
     skos:inScheme :ModalityScheme ;
     skos:prefLabel "counterfactual"@en ;
     skos:topConceptOf :ModalityScheme .
@@ -155,10 +148,22 @@
         owl:NamedIndividual,
         skos:Concept ;
     rdfs:label "Real"@en ;
-    skos:definition "State or StateDelta of this modality describes what actually is or was the case, e.g. a monitored state or a measured change." ;
+    skos:definition "A State or an Event of this modality describes what actually is or was the case, e.g. a monitored state or a measured change." ;
     skos:inScheme :ModalityScheme ;
     skos:prefLabel "real"@en ;
     skos:topConceptOf :ModalityScheme .
+
+:hasTemporalLocation a owl:ObjectProperty ;
+    rdfs:label "hasTemporalLocation"@en ;
+    rdfs:comment "Locates a Thing or an Event in time. For an Event the location is always a period - the period over which the change occurs or is expected to occur."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Thing :Event ) ] ;
+    rdfs:range :TemporalLocation .
+
+:TemporalLocation a owl:Class ;
+    rdfs:label "TemporalLocation"@en ;
+    rdfs:comment "A point in time is a single time:Instant, while a period in time is defined by two distinct time:Instants (typically using the time:ProperInterval class)."@en ;
+    skos:definition "The point or period in time at or during which a thing occurs, expressed in terms of the OWL-Time ontology." .
 
 :Thing a owl:Class ;
     rdfs:label "Thing"@en ;
@@ -170,41 +175,19 @@
     rdfs:comment "This property is used on the Event, State and Impact classes. The range should always be an Event." ;
     rdfs:range :Event .
 
-:hasTemporalLocation a owl:ObjectProperty ;
-    rdfs:label "hasTemporalLocation"@en ;
-    rdfs:domain :Thing ;
-    rdfs:range :TemporalLocation .
-
 :Modality a owl:Class ;
     rdfs:label "Modality"@en ;
     rdfs:comment "A closed enumeration of the two concepts in the Modality concept scheme. Each concept is both a skos:Concept and an instance of this class."@en ;
     owl:equivalentClass [ a owl:Class ;
             owl:oneOf ( :Real :Counterfactual ) ] ;
-    skos:definition "The epistemic status of a State or StateDelta: whether it describes what actually is or was the case (real), or what would be, would have been, or is expected to be the case (counterfactual)." .
+    skos:definition "The epistemic status of a State or an Event: whether it describes what actually is or was the case (real), or what would be, would have been, or is expected to be the case (counterfactual)." .
 
 :ModalityScheme a skos:ConceptScheme ;
     rdfs:label "ModalityScheme"@en ;
-    skos:definition "The concept scheme that enumerates the modalities a State or StateDelta can have." ;
+    skos:definition "The concept scheme that enumerates the modalities a State or an Event can have." ;
     skos:hasTopConcept :Counterfactual,
         :Real ;
     skos:prefLabel "Modality concept scheme"@en .
-
-:StateDelta a owl:Class ;
-    rdfs:label "StateDelta"@en ;
-    rdfs:comment "A StateDelta describes the change that constitutes an Event directly, as an alternative to describing it as a pair of States via 'hasStateA' and 'hasStateB'. The sign convention is always State B minus State A, so that, for example, a reduction in emissions is a negative delta. A StateDelta has a modality like a State does: a targeted or projected change is a counterfactual delta, while a monitored, measured change is a real delta. Its temporal location is the period over which the change occurs or is expected to occur (typically a time:ProperInterval). An Event should have at most one StateDelta per Indicator."@en ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom :TemporalLocation ;
-            owl:onProperty :hasTemporalLocation ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom :Modality ;
-            owl:onProperty :hasModality ] ;
-    owl:disjointWith :State ;
-    skos:definition "The difference between two States of a thing, expressed in terms of one or more indicator-value-delta pairs, without necessarily quantifying either State." .
-
-:TemporalLocation a owl:Class ;
-    rdfs:label "TemporalLocation"@en ;
-    rdfs:comment "A point in time is a single time:Instant, while a period in time is defined by two distinct time:Instants (typically using the time:ProperInterval class)."@en ;
-    skos:definition "The point or period in time at or during which a thing occurs, expressed in terms of the OWL-Time ontology." .
 
 :comprises a owl:ObjectProperty,
         owl:TransitiveProperty ;
@@ -216,23 +199,26 @@
 :State a owl:Class ;
     rdfs:label "State"@en ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom :Event ;
+            owl:onProperty :hasProvenance ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :TemporalLocation ;
+            owl:onProperty :hasTemporalLocation ] ;
+    skos:definition "The condition of a thing at a specific point in time, expressed in terms of one or more indicator-value pairs." .
+
+:Event a owl:Class ;
+    rdfs:label "Event"@en ;
+    rdfs:comment "An Event is itself the change (the state delta): it is expressed in terms of one Indicator ('isDefinedByIndicator') and carries the change in that indicator's value ('hasIndicatorValueDelta', State B minus State A, so that, for example, a reduction in emissions is a negative delta). The States from which the delta was computed may be given as well ('hasStateA', the reference or counterfactual state, and 'hasStateB', the resulting or real state), and when they are, their Indicator is the Event's. An Event has a modality like a State does: a targeted or projected change is a counterfactual Event, a monitored, measured change a real Event. Its temporal location is the period over which the change occurs or is expected to occur (typically a time:ProperInterval), which is why an Event is not a prov:InstantaneousEvent. A change in several indicators is an Event that comprises an Event per indicator (see 'comprises'); an Event may comprise other Events." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom :Modality ;
+            owl:onProperty :hasModality ],
+        [ a owl:Restriction ;
             owl:allValuesFrom :TemporalLocation ;
             owl:onProperty :hasTemporalLocation ],
         [ a owl:Restriction ;
             owl:allValuesFrom :Event ;
             owl:onProperty :hasProvenance ] ;
-    skos:definition "The condition of a thing at a specific point in time, expressed in terms of one or more indicator-value pairs." .
-
-:Event a owl:Class ;
-    rdfs:label "Event"@en ;
-    rdfs:comment "An Event may comprise other Events (see 'comprises'). The change that constitutes an Event is described either by a pair of States ('hasStateA' and 'hasStateB'), or by a StateDelta ('hasStateDelta')." ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :hasProvenance ;
-            owl:someValuesFrom :Event ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom :TemporalLocation ;
-            owl:onProperty :hasTemporalLocation ] ;
-    owl:equivalentClass dcmitype:Event,
-        prov:InstantaneousEvent ;
+    owl:disjointWith :State ;
+    owl:equivalentClass dcmitype:Event ;
     skos:definition "A change in the state of an impactont:Thing." .
 
