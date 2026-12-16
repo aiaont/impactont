@@ -47,13 +47,22 @@
     </owl:NamedIndividual>
 
     <!-- ===================================================================
-         Impact 1: described as a pair of States (hasStateA / hasStateB).
-         The change is always State B minus State A.
+         Impact 1: the change, with the pair of States it was
+         computed from given as well (hasStateA / hasStateB). The change is
+         always State B minus State A: 32.4 - 100 = -67.6 percentage points.
          =================================================================== -->
 
     <owl:NamedIndividual rdf:about="#ImpactOfFloodOfMarch2025OnRiversideTownEDI">
         <rdf:type rdf:resource="http://w3id.org/impactont#Impact"/>
         <impact:hasProvenance rdf:resource="#FloodOfMarch2025"/>
+        <impact:hasTemporalLocation rdf:resource="#FloodPeriod"/>
+        <impact:hasModality rdf:resource="http://w3id.org/impactont#Real"/>
+        <impact:isDefinedByIndicator rdf:resource="#EDIStateIndicator"/>
+        <impact:hasIndicatorValueDelta>
+            <impact:IndicatorValueDelta>
+                <rdf:value rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-67.6</rdf:value>
+            </impact:IndicatorValueDelta>
+        </impact:hasIndicatorValueDelta>
         <impact:hasStateA rdf:resource="#StateBeforeFlood"/>
         <impact:hasStateB rdf:resource="#StateAfterFlood"/>
         <!-- The overall impact comprises the impacts on the two substations -->
@@ -86,21 +95,16 @@
     </owl:NamedIndividual>
 
     <!-- ===================================================================
-         Impacts 2 and 3: described directly as StateDeltas (hasStateDelta),
-         without quantifying a before and an after State. The flood took the
-         north substation's connections from 100% to 0% live (delta -100
-         percentage points) and left the south substation untouched (delta 0).
-         Both are real (monitored) deltas.
+         Impacts 2 and 3: the change alone, without
+         quantifying a before and an after State. The flood took the north
+         substation's connections from 100% to 0% live (delta -100 percentage
+         points) and left the south substation untouched (delta 0). Both are
+         real (monitored) Impacts.
          =================================================================== -->
 
     <owl:NamedIndividual rdf:about="#ImpactOfFloodOfMarch2025OnNorthSubstation">
         <rdf:type rdf:resource="http://w3id.org/impactont#Impact"/>
         <impact:hasProvenance rdf:resource="#FloodOfMarch2025"/>
-        <impact:hasStateDelta rdf:resource="#NorthSubstationStateDelta"/>
-    </owl:NamedIndividual>
-
-    <owl:NamedIndividual rdf:about="#NorthSubstationStateDelta">
-        <rdf:type rdf:resource="http://w3id.org/impactont#StateDelta"/>
         <impact:hasTemporalLocation rdf:resource="#FloodPeriod"/>
         <impact:hasModality rdf:resource="http://w3id.org/impactont#Real"/>
         <impact:isDefinedByIndicator rdf:resource="#EDIStateIndicator"/>
@@ -115,11 +119,6 @@
     <owl:NamedIndividual rdf:about="#ImpactOfFloodOfMarch2025OnSouthSubstation">
         <rdf:type rdf:resource="http://w3id.org/impactont#Impact"/>
         <impact:hasProvenance rdf:resource="#FloodOfMarch2025"/>
-        <impact:hasStateDelta rdf:resource="#SouthSubstationStateDelta"/>
-    </owl:NamedIndividual>
-
-    <owl:NamedIndividual rdf:about="#SouthSubstationStateDelta">
-        <rdf:type rdf:resource="http://w3id.org/impactont#StateDelta"/>
         <impact:hasTemporalLocation rdf:resource="#FloodPeriod"/>
         <impact:hasModality rdf:resource="http://w3id.org/impactont#Real"/>
         <impact:isDefinedByIndicator rdf:resource="#EDIStateIndicator"/>
@@ -132,10 +131,10 @@
     </owl:NamedIndividual>
 
     <!-- ===================================================================
-         Impact 4: a targeted (counterfactual) StateDelta. The utility's
+         Impact 4: a targeted (counterfactual) Impact. The utility's
          repair programme targets restoring 60 percentage points of live
          connections by the end of April 2025. Nothing has happened yet, so
-         the delta's modality is Counterfactual.
+         the Impact's modality is Counterfactual.
          =================================================================== -->
 
     <owl:NamedIndividual rdf:about="#RepairProgrammeApril2025">
@@ -145,11 +144,6 @@
     <owl:NamedIndividual rdf:about="#TargetedImpactOfRepairProgrammeOnRiversideTownEDI">
         <rdf:type rdf:resource="http://w3id.org/impactont#Impact"/>
         <impact:hasProvenance rdf:resource="#RepairProgrammeApril2025"/>
-        <impact:hasStateDelta rdf:resource="#RepairProgrammeTargetedStateDelta"/>
-    </owl:NamedIndividual>
-
-    <owl:NamedIndividual rdf:about="#RepairProgrammeTargetedStateDelta">
-        <rdf:type rdf:resource="http://w3id.org/impactont#StateDelta"/>
         <impact:hasTemporalLocation rdf:resource="#RepairPeriod"/>
         <impact:hasModality rdf:resource="http://w3id.org/impactont#Counterfactual"/>
         <impact:isDefinedByIndicator rdf:resource="#EDIStateIndicator"/>
