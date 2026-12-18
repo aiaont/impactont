@@ -2,7 +2,6 @@
 @prefix dcmitype: <http://purl.org/dc/dcmitype/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
@@ -10,12 +9,17 @@
 
 <http://w3id.org/aiao#comprisesState> a owl:ObjectProperty ;
     rdfs:label "comprisesState"@en ;
+    dcterms:isReplacedBy :comprises ;
+    rdfs:comment "Deprecated: use 'comprises' instead. Retained as a sub-property of 'comprises' for backward compatibility. Note that this property was (erroneously) declared in the aiao namespace."@en ;
     rdfs:domain :State ;
-    rdfs:range :State .
+    rdfs:range :State ;
+    rdfs:subPropertyOf :comprises ;
+    owl:deprecated true .
 
 <http://w3id.org/impactont> a owl:Ontology ;
     dcterms:description "An ontology for describing how events impact things."@en ;
-    dcterms:title "Impact Ontology"@en .
+    dcterms:title "Impact Ontology"@en ;
+    owl:versionInfo "4.0.0"^^xsd:string .
 
 :Impact a owl:Class ;
     rdfs:label "Impact" ;
@@ -25,12 +29,23 @@
         :Event ;
     skos:definition "An event with an identifiable provenance." .
 
+:comprisesEvent a owl:ObjectProperty ;
+    rdfs:label "comprisesEvent"@en ;
+    dcterms:isReplacedBy :comprises ;
+    rdfs:comment "Deprecated: use 'comprises' instead. Retained as a sub-property of 'comprises' for backward compatibility."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Process :Event ) ] ;
+    rdfs:range :Event ;
+    rdfs:subPropertyOf :comprises ;
+    owl:deprecated true .
+
 :comprisesEvents a owl:ObjectProperty ;
     rdfs:label "comprisesEvents"@en ;
-    dcterms:isReplacedBy :comprisesEvent ;
-    rdfs:comment "Deprecated. Use comprisesEvent instead." ;
+    dcterms:isReplacedBy :comprises ;
+    rdfs:comment "Deprecated: use 'comprises' instead. Retained as a sub-property of 'comprises' for backward compatibility."@en ;
     rdfs:domain :Event ;
     rdfs:range :Event ;
+    rdfs:subPropertyOf :comprises ;
     owl:deprecated true .
 
 :hasIndicatorValue a owl:ObjectProperty ;
@@ -39,10 +54,11 @@
     rdfs:domain :State ;
     rdfs:range :IndicatorValue .
 
-:hasModality a owl:DatatypeProperty ;
-    rdfs:label "hasModality"@en ;
-    rdfs:comment "This property can only assume one of two values, namely 'counterfactual' and 'real' (as literals of type string)."@en ;
-    rdfs:domain :State .
+:hasIndicatorValueDelta a owl:ObjectProperty ;
+    rdfs:label "hasIndicatorValueDelta"@en ;
+    rdfs:comment "Assigns a change in value to an indicator in the context of an Event. Used on an Event where 'hasIndicatorValue' would be used on a State. Not a sub-property of 'hasIndicatorValue'." ;
+    rdfs:domain :Event ;
+    rdfs:range :IndicatorValueDelta .
 
 :hasSpatialLocation a owl:ObjectProperty ;
     rdfs:label "hasSpatialLocation"@en ;
@@ -57,11 +73,13 @@
 
 :hasStateA a owl:ObjectProperty ;
     rdfs:label "hasStateA"@en ;
+    rdfs:comment "The reference State of the change that constitutes the Event: typically the 'before' state, or the baseline (counterfactual) state. The change is always understood as State B minus State A."@en ;
     rdfs:domain :Event ;
     rdfs:range :State .
 
 :hasStateB a owl:ObjectProperty ;
     rdfs:label "hasStateB"@en ;
+    rdfs:comment "The resulting State of the change that constitutes the Event: typically the 'after' state, or the project (real) state. The change is always understood as State B minus State A."@en ;
     rdfs:domain :Event ;
     rdfs:range :State .
 
@@ -73,7 +91,9 @@
 
 :isDefinedByIndicator a owl:ObjectProperty ;
     rdfs:label "isDefinedByIndicator"@en ;
-    rdfs:domain :State ;
+    rdfs:comment "Identifies the Indicator in terms of which a State or an Event is expressed: for a State, the indicator whose value the State carries ('hasIndicatorValue'); for an Event, the indicator whose change the Event carries ('hasIndicatorValueDelta'). An Event is expressed in terms of one Indicator; a change in several indicators is an Event that comprises an Event per indicator."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :State :Event ) ] ;
     rdfs:range :Indicator ;
     owl:inverseOf :definesState .
 
@@ -82,10 +102,11 @@
     rdfs:comment "Must have a description and a unit of measure. Can optionally have a rationale." ;
     skos:definition "A convention for indicating the state of a thing." .
 
-:IndicatorValue a owl:Class ;
-    rdfs:label "IndicatorValue" ;
-    rdfs:comment "Must have an rdf:value. Can optionally have a dcterms:source." ;
-    skos:definition "The time-dependent value assigned to the indicator that defines the state in question." .
+:IndicatorValueDelta a owl:Class ;
+    rdfs:label "IndicatorValueDelta" ;
+    rdfs:comment "Must have an rdf:value, expressed in the unit of measure of the indicator. Can optionally have a dcterms:source. Distinct from IndicatorValue: an IndicatorValueDelta is a change in an indicator's value, not a value of the indicator." ;
+    owl:disjointWith :IndicatorValue ;
+    skos:definition "The difference between the values assigned to the same indicator in two states (State B minus State A), in the context of an Event." .
 
 :Process a owl:Class ;
     rdfs:label "Process" ;
@@ -96,20 +117,47 @@
     rdfs:comment "This should be described using a spatial ontology, such as the GeoSPARQL Ontology (https://www.ogc.org/standards/geosparql/)."@en ;
     skos:definition "The point or region in space at or within which a thing occurs." .
 
-:comprisesEvent a owl:ObjectProperty ;
-    rdfs:label "comprisesEvent"@en ;
+:hasModality a owl:ObjectProperty ;
+    rdfs:label "hasModality"@en ;
+    rdfs:comment "Assigns a modality to a State or an Event. The value must be one of the concepts of the Modality concept scheme, i.e. 'Real' or 'Counterfactual'. Note: prior to this version, 'hasModality' was a datatype property taking the string literals 'real' and 'counterfactual'; data using those literals must be migrated to the concept IRIs."@en ;
     rdfs:domain [ a owl:Class ;
-            owl:unionOf ( :Process :Event ) ] ;
-    rdfs:range :Event .
+            owl:unionOf ( :State :Event ) ] ;
+    rdfs:range :Modality .
 
-:hasProvenance a owl:ObjectProperty ;
-    rdfs:label "hasProvenance"@en ;
-    rdfs:comment "This property is used on the State and Impact classes. The range should always be an Event." ;
-    rdfs:range :Event .
+:isPartOf a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "isPartOf"@en ;
+    owl:inverseOf :comprises ;
+    skos:definition "Relates a part to the whole that comprises it. The inverse of 'comprises'." .
+
+:Counterfactual a :Modality,
+        owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Counterfactual"@en ;
+    skos:definition "A State or an Event of this modality describes what would be, would have been, or is expected to be the case rather than what actually is or was, e.g. a baseline scenario or a targeted (projected) change." ;
+    skos:inScheme :ModalityScheme ;
+    skos:prefLabel "counterfactual"@en ;
+    skos:topConceptOf :ModalityScheme .
+
+:IndicatorValue a owl:Class ;
+    rdfs:label "IndicatorValue" ;
+    rdfs:comment "Must have an rdf:value. Can optionally have a dcterms:source." ;
+    skos:definition "The time-dependent value assigned to the indicator that defines the state in question." .
+
+:Real a :Modality,
+        owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Real"@en ;
+    skos:definition "A State or an Event of this modality describes what actually is or was the case, e.g. a monitored state or a measured change." ;
+    skos:inScheme :ModalityScheme ;
+    skos:prefLabel "real"@en ;
+    skos:topConceptOf :ModalityScheme .
 
 :hasTemporalLocation a owl:ObjectProperty ;
     rdfs:label "hasTemporalLocation"@en ;
-    rdfs:domain :Thing ;
+    rdfs:comment "Locates a Thing or an Event in time. For an Event the location is always a period - the period over which the change occurs or is expected to occur."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Thing :Event ) ] ;
     rdfs:range :TemporalLocation .
 
 :TemporalLocation a owl:Class ;
@@ -122,23 +170,55 @@
     rdfs:comment "Thing extends owl:Thing with the property of 'hasState'." ;
     rdfs:subClassOf owl:Thing .
 
+:hasProvenance a owl:ObjectProperty ;
+    rdfs:label "hasProvenance"@en ;
+    rdfs:comment "This property is used on the Event, State and Impact classes. The range should always be an Event." ;
+    rdfs:range :Event .
+
+:Modality a owl:Class ;
+    rdfs:label "Modality"@en ;
+    rdfs:comment "A closed enumeration of the two concepts in the Modality concept scheme. Each concept is both a skos:Concept and an instance of this class."@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( :Real :Counterfactual ) ] ;
+    skos:definition "The epistemic status of a State or an Event: whether it describes what actually is or was the case (real), or what would be, would have been, or is expected to be the case (counterfactual)." .
+
+:ModalityScheme a skos:ConceptScheme ;
+    rdfs:label "ModalityScheme"@en ;
+    skos:definition "The concept scheme that enumerates the modalities a State or an Event can have." ;
+    skos:hasTopConcept :Counterfactual,
+        :Real ;
+    skos:prefLabel "Modality concept scheme"@en .
+
+:comprises a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "comprises"@en ;
+    rdfs:comment "A generic part-whole relation: any individual may comprise any other individual. It is typically used to nest instances of a class inside another instance of the same class or of a parent class, e.g. an Impact that comprises other Impacts, a Thing that comprises other Things, an Event that comprises other Events, a State that comprises other States, or a Process that comprises Events. The property is transitive. It supersedes the deprecated properties 'comprisesEvent', 'comprisesEvents' and 'comprisesState', which are now sub-properties of 'comprises'."@en ;
+    owl:inverseOf :isPartOf ;
+    skos:definition "Relates a whole to its parts." .
+
 :State a owl:Class ;
     rdfs:label "State"@en ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom :Event ;
+            owl:onProperty :hasProvenance ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :TemporalLocation ;
+            owl:onProperty :hasTemporalLocation ] ;
+    skos:definition "The condition of a thing at a specific point in time, expressed in terms of one or more indicator-value pairs." .
+
+:Event a owl:Class ;
+    rdfs:label "Event"@en ;
+    rdfs:comment "An Event is itself the change (the state delta): it is expressed in terms of one Indicator ('isDefinedByIndicator') and carries the change in that indicator's value ('hasIndicatorValueDelta', State B minus State A, so that, for example, a reduction in emissions is a negative delta). The States from which the delta was computed may be given as well ('hasStateA', the reference or counterfactual state, and 'hasStateB', the resulting or real state), and when they are, their Indicator is the Event's. An Event has a modality like a State does: a targeted or projected change is a counterfactual Event, a monitored, measured change a real Event. Its temporal location is the period over which the change occurs or is expected to occur (typically a time:ProperInterval), which is why an Event is not a prov:InstantaneousEvent. A change in several indicators is an Event that comprises an Event per indicator (see 'comprises'); an Event may comprise other Events." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom :Modality ;
+            owl:onProperty :hasModality ],
+        [ a owl:Restriction ;
             owl:allValuesFrom :TemporalLocation ;
             owl:onProperty :hasTemporalLocation ],
         [ a owl:Restriction ;
             owl:allValuesFrom :Event ;
             owl:onProperty :hasProvenance ] ;
-    skos:definition "The condition of a thing at a specific point in time, expressed in terms of one or more indicator-value pairs." .
-
-:Event a owl:Class ;
-    rdfs:label "Event"@en ;
-    rdfs:comment "An Event may comprise other Events." ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom :TemporalLocation ;
-            owl:onProperty :hasTemporalLocation ] ;
-    owl:equivalentClass dcmitype:Event,
-        prov:InstantaneousEvent ;
+    owl:disjointWith :State ;
+    owl:equivalentClass dcmitype:Event ;
     skos:definition "A change in the state of an impactont:Thing." .
 

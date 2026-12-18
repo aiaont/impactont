@@ -34,6 +34,7 @@
     .kv div.key { color: var(--muted); }
     code { background: var(--code-bg); padding: .1rem .25rem; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .9em; }
     .badge { display: inline-block; font-size: .75rem; padding: .1rem .4rem; border-radius: .5rem; background: var(--badge); color: #fff; margin-right: .5rem; }
+    .badge.deprecated { background: #b45309; margin-left: .5rem; vertical-align: middle; }
     .defblock { border-left: 4px solid var(--badge); padding: .5rem .75rem; background: #f0f9ff; border-radius: 4px; margin: .5rem 0 .75rem; }
     .comment { margin: .25rem 0; }
     .section-title { font-weight: 600; margin-top: .25rem; }
@@ -46,16 +47,15 @@
   <div class="wrap">
     <header>
       <h1>Impact Ontology</h1>
-<div class="iri">IRI: <code>http://w3id.org/impactont</code></div>      <div class="desc defblock"><span class="badge">Description</span> An ontology for describing how events impact things.</div>
+<div class="iri">IRI: <code>http://w3id.org/impactont</code></div><div class="iri">Version: <code>4.0.0</code></div>      <div class="desc defblock"><span class="badge">Description</span> An ontology for describing how events impact things.</div>
       <div class="prefixes">
         Prefixes:
           <code>:: &lt;http://w3id.org/impactont#&gt;</code><br />
           <code>dcmitype: &lt;http://purl.org/dc/dcmitype/&gt;</code><br />
           <code>dcterms: &lt;http://purl.org/dc/terms/&gt;</code><br />
-          <code>ns1: &lt;http://w3id.org/&gt;</code><br />
-          <code>ns2: &lt;http://w3id.org/aiao#&gt;</code><br />
+          <code>ns1: &lt;http://w3id.org/aiao#&gt;</code><br />
+          <code>ns2: &lt;http://w3id.org/&gt;</code><br />
           <code>owl: &lt;http://www.w3.org/2002/07/owl#&gt;</code><br />
-          <code>prov: &lt;http://www.w3.org/ns/prov#&gt;</code><br />
           <code>rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;</code><br />
           <code>rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;</code><br />
           <code>skos: &lt;http://www.w3.org/2004/02/skos/core#&gt;</code><br />
@@ -67,25 +67,19 @@
       <div class="kv">
           <div class="key">Classes</div>
           <div>
-              <a href="#cls-<N5160d7f6f5de4c35a194d0562caa3fee>"><N5160d7f6f5de4c35a194d0562caa3fee></a>,               <a href="#cls--Event">Event</a>,               <a href="#cls--Impact">Impact</a>,               <a href="#cls--Indicator">Indicator</a>,               <a href="#cls--IndicatorValue">IndicatorValue</a>,               <a href="#cls--Process">Process</a>,               <a href="#cls--SpatialLocation">SpatialLocation</a>,               <a href="#cls--State">State</a>,               <a href="#cls--TemporalLocation">TemporalLocation</a>,               <a href="#cls--Thing">Thing</a>          </div>
+              <a href="#cls--Event">Event</a>,               <a href="#cls--Impact">Impact</a>,               <a href="#cls--Indicator">Indicator</a>,               <a href="#cls--IndicatorValue">IndicatorValue</a>,               <a href="#cls--IndicatorValueDelta">IndicatorValueDelta</a>,               <a href="#cls--Modality">Modality</a>,               <a href="#cls--Process">Process</a>,               <a href="#cls--SpatialLocation">SpatialLocation</a>,               <a href="#cls--State">State</a>,               <a href="#cls--TemporalLocation">TemporalLocation</a>,               <a href="#cls--Thing">Thing</a>          </div>
           <div class="key">Properties</div>
           <div>
-              <a href="#prop--comprisesEvent">comprisesEvent</a>,               <a href="#prop--comprisesEvents">comprisesEvents</a>,               <a href="#prop-<http---w3id.org-aiao-comprisesState>">comprisesState</a>,               <a href="#prop--hasIndicatorValue">hasIndicatorValue</a>,               <a href="#prop--hasModality">hasModality</a>,               <a href="#prop--hasProvenance">hasProvenance</a>,               <a href="#prop--hasSpatialLocation">hasSpatialLocation</a>,               <a href="#prop--hasState">hasState</a>,               <a href="#prop--hasStateA">hasStateA</a>,               <a href="#prop--hasStateB">hasStateB</a>,               <a href="#prop--hasTemporalLocation">hasTemporalLocation</a>,               <a href="#prop--impacts">impacts</a>,               <a href="#prop--isDefinedByIndicator">isDefinedByIndicator</a>          </div>
+              <a href="#prop--comprises">comprises</a>,               <a href="#prop--comprisesEvent">comprisesEvent</a>,               <a href="#prop--comprisesEvents">comprisesEvents</a>,               <a href="#prop-<http---w3id.org-aiao-comprisesState>">comprisesState</a>,               <a href="#prop--hasIndicatorValue">hasIndicatorValue</a>,               <a href="#prop--hasIndicatorValueDelta">hasIndicatorValueDelta</a>,               <a href="#prop--hasModality">hasModality</a>,               <a href="#prop--hasProvenance">hasProvenance</a>,               <a href="#prop--hasSpatialLocation">hasSpatialLocation</a>,               <a href="#prop--hasState">hasState</a>,               <a href="#prop--hasStateA">hasStateA</a>,               <a href="#prop--hasStateB">hasStateB</a>,               <a href="#prop--hasTemporalLocation">hasTemporalLocation</a>,               <a href="#prop--impacts">impacts</a>,               <a href="#prop--isDefinedByIndicator">isDefinedByIndicator</a>,               <a href="#prop--isPartOf">isPartOf</a>          </div>
+          <div class="key">Individuals &amp; concepts</div>
+          <div>
+              <a href="#ind--Counterfactual">Counterfactual</a>,               <a href="#ind--ModalityScheme">ModalityScheme</a>,               <a href="#ind--Real">Real</a>          </div>
       </div>
     </section>
 
     <div class="grid">
       <section>
         <h2>Classes</h2>
-          <div class="item" id="cls-<N5160d7f6f5de4c35a194d0562caa3fee>">
-            <h3><N5160d7f6f5de4c35a194d0562caa3fee></h3>
-            <div class="meta">IRI: <code>N5160d7f6f5de4c35a194d0562caa3fee</code></div>
-
-
-
-            <div class="kv">
-            </div>
-          </div>
           <div class="item" id="cls--Event">
             <h3>Event</h3>
             <div class="meta">IRI: <code>http://w3id.org/impactont#Event</code></div>
@@ -94,7 +88,7 @@
                 <div class="defblock">A change in the state of an impactont:Thing.</div>
 
               <div class="section-title">Comments</div>
-                <div class="comment">An Event may comprise other Events.</div>
+                <div class="comment">An Event is itself the change (the state delta): it is expressed in terms of one Indicator ('isDefinedByIndicator') and carries the change in that indicator's value ('hasIndicatorValueDelta', State B minus State A, so that, for example, a reduction in emissions is a negative delta). The States from which the delta was computed may be given as well ('hasStateA', the reference or counterfactual state, and 'hasStateB', the resulting or real state), and when they are, their Indicator is the Event's. An Event has a modality like a State does: a targeted or projected change is a counterfactual Event, a monitored, measured change a real Event. Its temporal location is the period over which the change occurs or is expected to occur (typically a time:ProperInterval), which is why an Event is not a prov:InstantaneousEvent. A change in several indicators is an Event that comprises an Event per indicator (see 'comprises'); an Event may comprise other Events.</div>
 
             <div class="kv">
                 <div class="key">Superclass Of</div>
@@ -102,7 +96,7 @@
                     <a href="#cls--Impact">:Impact</a>                </div>
                 <div class="key">In Domain Of</div>
                 <div>
-                    <a href="#prop--impacts">:impacts</a>,                     <a href="#prop--comprisesEvents">:comprisesEvents</a>,                     <a href="#prop--hasStateA">:hasStateA</a>,                     <a href="#prop--hasStateB">:hasStateB</a>                </div>
+                    <a href="#prop--hasTemporalLocation">:hasTemporalLocation</a>,                     <a href="#prop--hasModality">:hasModality</a>,                     <a href="#prop--isDefinedByIndicator">:isDefinedByIndicator</a>,                     <a href="#prop--impacts">:impacts</a>,                     <a href="#prop--comprisesEvents">:comprisesEvents</a>,                     <a href="#prop--hasStateA">:hasStateA</a>,                     <a href="#prop--hasStateB">:hasStateB</a>,                     <a href="#prop--hasIndicatorValueDelta">:hasIndicatorValueDelta</a>,                     <a href="#prop--comprisesEvent">:comprisesEvent</a>                </div>
                 <div class="key">In Range Of</div>
                 <div>
                     <a href="#prop--comprisesEvent">:comprisesEvent</a>,                     <a href="#prop--comprisesEvents">:comprisesEvents</a>,                     <a href="#prop--hasProvenance">:hasProvenance</a>                </div>
@@ -154,6 +148,38 @@
                     <a href="#prop--hasIndicatorValue">:hasIndicatorValue</a>                </div>
             </div>
           </div>
+          <div class="item" id="cls--IndicatorValueDelta">
+            <h3>IndicatorValueDelta</h3>
+            <div class="meta">IRI: <code>http://w3id.org/impactont#IndicatorValueDelta</code></div>
+
+              <div class="section-title"><span class="badge">SKOS</span>Definition</div>
+                <div class="defblock">The difference between the values assigned to the same indicator in two states (State B minus State A), in the context of an Event.</div>
+
+              <div class="section-title">Comments</div>
+                <div class="comment">Must have an rdf:value, expressed in the unit of measure of the indicator. Can optionally have a dcterms:source. Distinct from IndicatorValue: an IndicatorValueDelta is a change in an indicator's value, not a value of the indicator.</div>
+
+            <div class="kv">
+                <div class="key">In Range Of</div>
+                <div>
+                    <a href="#prop--hasIndicatorValueDelta">:hasIndicatorValueDelta</a>                </div>
+            </div>
+          </div>
+          <div class="item" id="cls--Modality">
+            <h3>Modality</h3>
+            <div class="meta">IRI: <code>http://w3id.org/impactont#Modality</code></div>
+
+              <div class="section-title"><span class="badge">SKOS</span>Definition</div>
+                <div class="defblock">The epistemic status of a State or an Event: whether it describes what actually is or was the case (real), or what would be, would have been, or is expected to be the case (counterfactual).</div>
+
+              <div class="section-title">Comments</div>
+                <div class="comment">A closed enumeration of the two concepts in the Modality concept scheme. Each concept is both a skos:Concept and an instance of this class.</div>
+
+            <div class="kv">
+                <div class="key">In Range Of</div>
+                <div>
+                    <a href="#prop--hasModality">:hasModality</a>                </div>
+            </div>
+          </div>
           <div class="item" id="cls--Process">
             <h3>Process</h3>
             <div class="meta">IRI: <code>http://w3id.org/impactont#Process</code></div>
@@ -163,6 +189,9 @@
 
 
             <div class="kv">
+                <div class="key">In Domain Of</div>
+                <div>
+                    <a href="#prop--comprisesEvent">:comprisesEvent</a>                </div>
             </div>
           </div>
           <div class="item" id="cls--SpatialLocation">
@@ -192,10 +221,10 @@
             <div class="kv">
                 <div class="key">In Domain Of</div>
                 <div>
-                    <a href="#prop--hasModality">:hasModality</a>,                     <a href="#prop--isDefinedByIndicator">:isDefinedByIndicator</a>,                     <a href="#prop-ns2-comprisesState">ns2:comprisesState</a>,                     <a href="#prop--hasIndicatorValue">:hasIndicatorValue</a>                </div>
+                    <a href="#prop--hasModality">:hasModality</a>,                     <a href="#prop--isDefinedByIndicator">:isDefinedByIndicator</a>,                     <a href="#prop-ns1-comprisesState">ns1:comprisesState</a>,                     <a href="#prop--hasIndicatorValue">:hasIndicatorValue</a>                </div>
                 <div class="key">In Range Of</div>
                 <div>
-                    <a href="#prop--hasState">:hasState</a>,                     <a href="#prop-ns2-comprisesState">ns2:comprisesState</a>,                     <a href="#prop--impacts">:impacts</a>,                     <a href="#prop--hasStateA">:hasStateA</a>,                     <a href="#prop--hasStateB">:hasStateB</a>                </div>
+                    <a href="#prop--hasState">:hasState</a>,                     <a href="#prop-ns1-comprisesState">ns1:comprisesState</a>,                     <a href="#prop--impacts">:impacts</a>,                     <a href="#prop--hasStateA">:hasStateA</a>,                     <a href="#prop--hasStateB">:hasStateB</a>                </div>
             </div>
           </div>
           <div class="item" id="cls--TemporalLocation">
@@ -228,32 +257,56 @@
                     <a href="http://www.w3.org/2002/07/owl#Thing">owl:Thing</a>                </div>
                 <div class="key">In Domain Of</div>
                 <div>
-                    <a href="#prop--hasState">:hasState</a>,                     <a href="#prop--hasTemporalLocation">:hasTemporalLocation</a>,                     <a href="#prop--hasSpatialLocation">:hasSpatialLocation</a>                </div>
+                    <a href="#prop--hasState">:hasState</a>,                     <a href="#prop--hasSpatialLocation">:hasSpatialLocation</a>,                     <a href="#prop--hasTemporalLocation">:hasTemporalLocation</a>                </div>
             </div>
           </div>
       </section>
 
       <section>
         <h2>Properties</h2>
+          <div class="item" id="prop--comprises">
+            <h3>comprises</h3>
+            <div class="meta">IRI: <code>http://w3id.org/impactont#comprises</code></div>
+
+              <div class="section-title"><span class="badge">SKOS</span>Definition</div>
+                <div class="defblock">Relates a whole to its parts.</div>
+
+              <div class="section-title">Comments</div>
+                <div class="comment">A generic part-whole relation: any individual may comprise any other individual. It is typically used to nest instances of a class inside another instance of the same class or of a parent class, e.g. an Impact that comprises other Impacts, a Thing that comprises other Things, an Event that comprises other Events, a State that comprises other States, or a Process that comprises Events. The property is transitive. It supersedes the deprecated properties 'comprisesEvent', 'comprisesEvents' and 'comprisesState', which are now sub-properties of 'comprises'.</div>
+
+            <div class="kv">
+                <div class="key">Inverse Of</div>
+                <div>
+                    <a href="#prop--isPartOf">:isPartOf</a>                </div>
+            </div>
+          </div>
           <div class="item" id="prop--comprisesEvent">
-            <h3>comprisesEvent</h3>
+            <h3>comprisesEvent<span class="badge deprecated">deprecated</span></h3>
             <div class="meta">IRI: <code>http://w3id.org/impactont#comprisesEvent</code></div>
 
 
+              <div class="section-title">Comments</div>
+                <div class="comment">Deprecated: use 'comprises' instead. Retained as a sub-property of 'comprises' for backward compatibility.</div>
 
             <div class="kv">
+                <div class="key">Domain</div>
+                <div>
+                    <a href="#cls--Process">:Process</a>,                     <a href="#cls--Event">:Event</a>                </div>
                 <div class="key">Range</div>
                 <div>
                     <a href="#cls--Event">:Event</a>                </div>
+                <div class="key">SubProperty Of</div>
+                <div>
+                    <a href="#prop--comprises">:comprises</a>                </div>
             </div>
           </div>
           <div class="item" id="prop--comprisesEvents">
-            <h3>comprisesEvents</h3>
+            <h3>comprisesEvents<span class="badge deprecated">deprecated</span></h3>
             <div class="meta">IRI: <code>http://w3id.org/impactont#comprisesEvents</code></div>
 
 
               <div class="section-title">Comments</div>
-                <div class="comment">Deprecated. Use comprisesEvent instead.</div>
+                <div class="comment">Deprecated: use 'comprises' instead. Retained as a sub-property of 'comprises' for backward compatibility.</div>
 
             <div class="kv">
                 <div class="key">Domain</div>
@@ -262,13 +315,18 @@
                 <div class="key">Range</div>
                 <div>
                     <a href="#cls--Event">:Event</a>                </div>
+                <div class="key">SubProperty Of</div>
+                <div>
+                    <a href="#prop--comprises">:comprises</a>                </div>
             </div>
           </div>
           <div class="item" id="prop-<http---w3id.org-aiao-comprisesState>">
-            <h3>comprisesState</h3>
+            <h3>comprisesState<span class="badge deprecated">deprecated</span></h3>
             <div class="meta">IRI: <code>http://w3id.org/aiao#comprisesState</code></div>
 
 
+              <div class="section-title">Comments</div>
+                <div class="comment">Deprecated: use 'comprises' instead. Retained as a sub-property of 'comprises' for backward compatibility. Note that this property was (erroneously) declared in the aiao namespace.</div>
 
             <div class="kv">
                 <div class="key">Domain</div>
@@ -277,6 +335,9 @@
                 <div class="key">Range</div>
                 <div>
                     <a href="#cls--State">:State</a>                </div>
+                <div class="key">SubProperty Of</div>
+                <div>
+                    <a href="#prop--comprises">:comprises</a>                </div>
             </div>
           </div>
           <div class="item" id="prop--hasIndicatorValue">
@@ -296,18 +357,38 @@
                     <a href="#cls--IndicatorValue">:IndicatorValue</a>                </div>
             </div>
           </div>
+          <div class="item" id="prop--hasIndicatorValueDelta">
+            <h3>hasIndicatorValueDelta</h3>
+            <div class="meta">IRI: <code>http://w3id.org/impactont#hasIndicatorValueDelta</code></div>
+
+
+              <div class="section-title">Comments</div>
+                <div class="comment">Assigns a change in value to an indicator in the context of an Event. Used on an Event where 'hasIndicatorValue' would be used on a State. Not a sub-property of 'hasIndicatorValue'.</div>
+
+            <div class="kv">
+                <div class="key">Domain</div>
+                <div>
+                    <a href="#cls--Event">:Event</a>                </div>
+                <div class="key">Range</div>
+                <div>
+                    <a href="#cls--IndicatorValueDelta">:IndicatorValueDelta</a>                </div>
+            </div>
+          </div>
           <div class="item" id="prop--hasModality">
             <h3>hasModality</h3>
             <div class="meta">IRI: <code>http://w3id.org/impactont#hasModality</code></div>
 
 
               <div class="section-title">Comments</div>
-                <div class="comment">This property can only assume one of two values, namely 'counterfactual' and 'real' (as literals of type string).</div>
+                <div class="comment">Assigns a modality to a State or an Event. The value must be one of the concepts of the Modality concept scheme, i.e. 'Real' or 'Counterfactual'. Note: prior to this version, 'hasModality' was a datatype property taking the string literals 'real' and 'counterfactual'; data using those literals must be migrated to the concept IRIs.</div>
 
             <div class="kv">
                 <div class="key">Domain</div>
                 <div>
-                    <a href="#cls--State">:State</a>                </div>
+                    <a href="#cls--State">:State</a>,                     <a href="#cls--Event">:Event</a>                </div>
+                <div class="key">Range</div>
+                <div>
+                    <a href="#cls--Modality">:Modality</a>                </div>
             </div>
           </div>
           <div class="item" id="prop--hasProvenance">
@@ -316,7 +397,7 @@
 
 
               <div class="section-title">Comments</div>
-                <div class="comment">This property is used on the State and Impact classes. The range should always be an Event.</div>
+                <div class="comment">This property is used on the Event, State and Impact classes. The range should always be an Event.</div>
 
             <div class="kv">
                 <div class="key">Range</div>
@@ -362,6 +443,8 @@
             <div class="meta">IRI: <code>http://w3id.org/impactont#hasStateA</code></div>
 
 
+              <div class="section-title">Comments</div>
+                <div class="comment">The reference State of the change that constitutes the Event: typically the 'before' state, or the baseline (counterfactual) state. The change is always understood as State B minus State A.</div>
 
             <div class="kv">
                 <div class="key">Domain</div>
@@ -377,6 +460,8 @@
             <div class="meta">IRI: <code>http://w3id.org/impactont#hasStateB</code></div>
 
 
+              <div class="section-title">Comments</div>
+                <div class="comment">The resulting State of the change that constitutes the Event: typically the 'after' state, or the project (real) state. The change is always understood as State B minus State A.</div>
 
             <div class="kv">
                 <div class="key">Domain</div>
@@ -392,11 +477,13 @@
             <div class="meta">IRI: <code>http://w3id.org/impactont#hasTemporalLocation</code></div>
 
 
+              <div class="section-title">Comments</div>
+                <div class="comment">Locates a Thing or an Event in time. For an Event the location is always a period - the period over which the change occurs or is expected to occur.</div>
 
             <div class="kv">
                 <div class="key">Domain</div>
                 <div>
-                    <a href="#cls--Thing">:Thing</a>                </div>
+                    <a href="#cls--Thing">:Thing</a>,                     <a href="#cls--Event">:Event</a>                </div>
                 <div class="key">Range</div>
                 <div>
                     <a href="#cls--TemporalLocation">:TemporalLocation</a>                </div>
@@ -425,17 +512,88 @@
             <div class="meta">IRI: <code>http://w3id.org/impactont#isDefinedByIndicator</code></div>
 
 
+              <div class="section-title">Comments</div>
+                <div class="comment">Identifies the Indicator in terms of which a State or an Event is expressed: for a State, the indicator whose value the State carries ('hasIndicatorValue'); for an Event, the indicator whose change the Event carries ('hasIndicatorValueDelta'). An Event is expressed in terms of one Indicator; a change in several indicators is an Event that comprises an Event per indicator.</div>
 
             <div class="kv">
                 <div class="key">Domain</div>
                 <div>
-                    <a href="#cls--State">:State</a>                </div>
+                    <a href="#cls--State">:State</a>,                     <a href="#cls--Event">:Event</a>                </div>
                 <div class="key">Range</div>
                 <div>
                     <a href="#cls--Indicator">:Indicator</a>                </div>
                 <div class="key">Inverse Of</div>
                 <div>
                     <a href="#prop--definesState">:definesState</a>                </div>
+            </div>
+          </div>
+          <div class="item" id="prop--isPartOf">
+            <h3>isPartOf</h3>
+            <div class="meta">IRI: <code>http://w3id.org/impactont#isPartOf</code></div>
+
+              <div class="section-title"><span class="badge">SKOS</span>Definition</div>
+                <div class="defblock">Relates a part to the whole that comprises it. The inverse of 'comprises'.</div>
+
+
+            <div class="kv">
+                <div class="key">Inverse Of</div>
+                <div>
+                    <a href="#prop--comprises">:comprises</a>                </div>
+            </div>
+          </div>
+      </section>
+
+      <section id="individuals">
+        <h2>Individuals &amp; concepts</h2>
+          <div class="item" id="ind--Counterfactual">
+            <h3>Counterfactual</h3>
+            <div class="meta">IRI: <code>http://w3id.org/impactont#Counterfactual</code></div>
+
+              <div class="section-title"><span class="badge">SKOS</span>Definition</div>
+                <div class="defblock">A State or an Event of this modality describes what would be, would have been, or is expected to be the case rather than what actually is or was, e.g. a baseline scenario or a targeted (projected) change.</div>
+
+
+            <div class="kv">
+                <div class="key">Type</div>
+                <div>
+                    <a href="#cls--Modality">:Modality</a>,                     <a href="http://www.w3.org/2004/02/skos/core#Concept">skos:Concept</a>                </div>
+                <div class="key">In Scheme</div>
+                <div>
+                    <a href="#ind--ModalityScheme">:ModalityScheme</a>                </div>
+            </div>
+          </div>
+          <div class="item" id="ind--ModalityScheme">
+            <h3>ModalityScheme</h3>
+            <div class="meta">IRI: <code>http://w3id.org/impactont#ModalityScheme</code></div>
+
+              <div class="section-title"><span class="badge">SKOS</span>Definition</div>
+                <div class="defblock">The concept scheme that enumerates the modalities a State or an Event can have.</div>
+
+
+            <div class="kv">
+                <div class="key">Type</div>
+                <div>
+                    <a href="http://www.w3.org/2004/02/skos/core#ConceptScheme">skos:ConceptScheme</a>                </div>
+                <div class="key">Top Concepts</div>
+                <div>
+                    <a href="#ind--Counterfactual">:Counterfactual</a>,                     <a href="#ind--Real">:Real</a>                </div>
+            </div>
+          </div>
+          <div class="item" id="ind--Real">
+            <h3>Real</h3>
+            <div class="meta">IRI: <code>http://w3id.org/impactont#Real</code></div>
+
+              <div class="section-title"><span class="badge">SKOS</span>Definition</div>
+                <div class="defblock">A State or an Event of this modality describes what actually is or was the case, e.g. a monitored state or a measured change.</div>
+
+
+            <div class="kv">
+                <div class="key">Type</div>
+                <div>
+                    <a href="#cls--Modality">:Modality</a>,                     <a href="http://www.w3.org/2004/02/skos/core#Concept">skos:Concept</a>                </div>
+                <div class="key">In Scheme</div>
+                <div>
+                    <a href="#ind--ModalityScheme">:ModalityScheme</a>                </div>
             </div>
           </div>
       </section>
