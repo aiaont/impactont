@@ -30,6 +30,14 @@
 		<rdfs:range rdf:resource="#State"/>
 	</owl:ObjectProperty>
 
+    <!-- #isStateDeltaOf -->
+	<owl:ObjectProperty rdf:about="http://w3id.org/impactont#isStateDeltaOf">
+		<rdfs:label xml:lang="en">isStateDeltaOf</rdfs:label>
+		<rdfs:comment xml:lang="en">Identifies the Thing whose state delta defines the Event — i.e., the Thing that underwent, or is intended to undergo, the state delta. This property is the Event class's counterpart to the State class's 'isStateOf' property. An Event is a change in the state of a Thing, and any State that the Event names under 'hasStateA' or 'hasStateB' is a State of that Thing ('isStateOf'); naming the Thing directly through 'isStateDeltaOf', rather than only through its States, makes the Thing identifiable even where the States are not recorded — and lets two Events of unrelated provenance be recognised as changes in the same Thing.</rdfs:comment>
+		<rdfs:domain rdf:resource="#Event"/>
+		<rdfs:range rdf:resource="#Thing"/>
+	</owl:ObjectProperty>
+
     <!-- #comprises -->
 	<owl:ObjectProperty rdf:about="http://w3id.org/impactont#comprises">
 		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
