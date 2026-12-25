@@ -97,6 +97,12 @@
     rdfs:range :Indicator ;
     owl:inverseOf :definesState .
 
+:isStateDeltaOf a owl:ObjectProperty ;
+    rdfs:label "isStateDeltaOf"@en ;
+    rdfs:comment "Identifies the Thing whose state delta defines the Event — i.e., the Thing that underwent, or is intended to undergo, the state delta. This property is the Event class's counterpart to the State class's 'isStateOf' property: an Event is a change in the state of a Thing, and any State that the Event names under 'hasStateA' or 'hasStateB' is a State of that Thing ('isStateOf'). Naming the Thing directly through 'isStateDeltaOf', rather than only through its States, makes the Thing identifiable even where the States are not recorded — and lets two Events of unrelated provenance be recognised as changes in the same Thing."@en ;
+    rdfs:domain :Event ;
+    rdfs:range :Thing .
+
 :Indicator a owl:Class ;
     rdfs:label "Indicator" ;
     rdfs:comment "Must have a description and a unit of measure. Can optionally have a rationale." ;
@@ -165,11 +171,6 @@
     rdfs:comment "A point in time is a single time:Instant, while a period in time is defined by two distinct time:Instants (typically using the time:ProperInterval class)."@en ;
     skos:definition "The point or period in time at or during which a thing occurs, expressed in terms of the OWL-Time ontology." .
 
-:Thing a owl:Class ;
-    rdfs:label "Thing"@en ;
-    rdfs:comment "Thing extends owl:Thing with the property of 'hasState'." ;
-    rdfs:subClassOf owl:Thing .
-
 :hasProvenance a owl:ObjectProperty ;
     rdfs:label "hasProvenance"@en ;
     rdfs:comment "This property is used on the Event, State and Impact classes. The range should always be an Event." ;
@@ -188,6 +189,11 @@
     skos:hasTopConcept :Counterfactual,
         :Real ;
     skos:prefLabel "Modality concept scheme"@en .
+
+:Thing a owl:Class ;
+    rdfs:label "Thing"@en ;
+    rdfs:comment "Thing extends owl:Thing with the property of 'hasState'." ;
+    rdfs:subClassOf owl:Thing .
 
 :comprises a owl:ObjectProperty,
         owl:TransitiveProperty ;
@@ -210,14 +216,14 @@
     rdfs:label "Event"@en ;
     rdfs:comment "An Event is itself the change (the state delta): it is expressed in terms of one Indicator ('isDefinedByIndicator') and carries the change in that indicator's value ('hasIndicatorValueDelta', State B minus State A, so that, for example, a reduction in emissions is a negative delta). The States from which the delta was computed may be given as well ('hasStateA', the reference or counterfactual state, and 'hasStateB', the resulting or real state), and when they are, their Indicator is the Event's. An Event has a modality like a State does: a targeted or projected change is a counterfactual Event, a monitored, measured change a real Event. Its temporal location is the period over which the change occurs or is expected to occur (typically a time:ProperInterval), which is why an Event is not a prov:InstantaneousEvent. A change in several indicators is an Event that comprises an Event per indicator (see 'comprises'); an Event may comprise other Events." ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom :Modality ;
-            owl:onProperty :hasModality ],
-        [ a owl:Restriction ;
             owl:allValuesFrom :TemporalLocation ;
             owl:onProperty :hasTemporalLocation ],
         [ a owl:Restriction ;
             owl:allValuesFrom :Event ;
-            owl:onProperty :hasProvenance ] ;
+            owl:onProperty :hasProvenance ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :Modality ;
+            owl:onProperty :hasModality ] ;
     owl:disjointWith :State ;
     owl:equivalentClass dcmitype:Event ;
     skos:definition "A change in the state of an impactont:Thing." .
